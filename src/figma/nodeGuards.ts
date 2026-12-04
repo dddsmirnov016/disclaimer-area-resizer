@@ -62,8 +62,10 @@ export function isAttached(node: SceneNode): boolean {
 
 /**
  * Whether the node lives inside a component instance. Instance internals
- * cannot be resized or re-parented, so features must refuse them upfront
- * with a clear message instead of surfacing a raw Figma override error.
+ * cannot be re-parented or regenerated, so features either refuse them upfront
+ * with a clear message or, for plugin-made SVG disclaimers, hide the built-in
+ * layer through the instance property and place an overlay next to the
+ * instance (see `features/replaceInstanceDisclaimer.ts`).
  */
 export function isInsideInstance(node: SceneNode): boolean {
   let current: BaseNode | null = node.parent;
@@ -76,4 +78,50 @@ export function isInsideInstance(node: SceneNode): boolean {
   }
 
   return false;
+}
+
+/**
+ * The outermost component instance that contains the node (the instance whose
+ * parent is a regular, editable container), or `null` outside instances.
+ */
+export function findOutermostInstanceAncestor(node: BaseNode): InstanceNode | null {
+  let result: InstanceNode | null = null;
+  let current: BaseNode | null = node.parent;
+
+  while (current && current.type !== "PAGE" && current.type !== "DOCUMENT") {
+    if (current.type === "INSTANCE") {
+      result = current as InstanceNode;
+    }
+    current = current.parent;
+  }
+
+  return result;
+}
+
+/** Whether the node and every ancestor up to the page are visible. */
+export function isVisibleOnPage(node: SceneNode): boolean {
+  let current: BaseNode | null = node;
+
+  while (current && current.type !== "PAGE" && current.type !== "DOCUMENT") {
+    if ("visible" in current && (current as SceneNode).visible === false) {
+      return false;
+    }
+    current = current.parent;
+  }
+
+  return true;
+}
+
+/**
+ * Whether the node's properties can be read. With
+ * `figma.skipInvisibleInstanceChildren` enabled, a layer hidden inside a
+ * component instance (e.g. picked in the Layers panel) throws on any property
+ * access, so the selection must be classified before it is inspected.
+ */
+export function isNodeReadable(node: SceneNode): boolean {
+  try {
+    return typeof node.visible === "boolean" || node.visible === undefined;
+  } catch {
+    return false;
+  }
 }

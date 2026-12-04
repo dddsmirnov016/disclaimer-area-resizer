@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <title></title>
 <!-- @generated-copy:start -->
-<script>window.UI_COPY = {"ui":{"title":"Disclaimer Area Resizer","labels":{"preset":"Дисклеймер","presetAria":"Тип дисклеймера","addToImage":"Поверх изображения","createAll":"Все типы дисклеймеров","disclaimerSize":"Размер дисклеймера","currentPercent":"Текущий процент"},"buttons":{"apply":"Применить","add":"Добавить","create":"Создать","applying":"Применяем…"},"fallbacks":{"disclaimerNotFound":"Не нашли дисклеймер.","selectLayer":"Выделите слой с дисклеймером."}}};</script>
+<script>window.UI_COPY = {"ui":{"title":"Disclaimer Area Resizer","labels":{"preset":"Дисклеймер","presetAria":"Тип дисклеймера","addToImage":"Поверх изображения","createAll":"Все типы дисклеймеров","disclaimerSize":"Размер дисклеймера","currentPercent":"Текущий процент"},"buttons":{"apply":"Применить","add":"Добавить","create":"Создать","applying":"Применяем…"},"fallbacks":{"disclaimerNotFound":"Не нашли дисклеймер.","selectLayer":"Выделите слой с дисклеймером."},"hints":{"instanceDisclaimer":"Дисклеймер встроен в компонент. При применении плагин выключит его и положит поверх свой слой нужного размера."}}};</script>
 <!-- @generated-copy:end -->
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -707,6 +707,12 @@
     hideSuccess();
     hideInfo();
   }
+  function showInstanceHintIfNeeded() {
+    var _a;
+    if ((state == null ? void 0 : state.type) === "ready" && ((_a = state.info) == null ? void 0 : _a.replacesInstanceDisclaimer)) {
+      showInfo(UI.hints.instanceDisclaimer);
+    }
+  }
   function renderState(msg) {
     state = msg;
     if (msg.presets && Object.keys(presets).length === 0) {
@@ -764,6 +770,7 @@
       keepFeedbackOnNextReady = false;
     } else {
       hideFeedback();
+      showInstanceHintIfNeeded();
     }
   }
   presetSelect.addEventListener("change", () => {
@@ -771,6 +778,7 @@
     syncTriggerText();
     updatePercentColor();
     hideFeedback();
+    showInstanceHintIfNeeded();
   });
   createAllInput.addEventListener("change", () => {
     applyBtn.textContent = getIdleButtonLabel();

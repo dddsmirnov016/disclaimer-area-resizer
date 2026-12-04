@@ -82,3 +82,17 @@ export function getRelativeBoundsFromAbsolute(
     height: bounds.height,
   };
 }
+
+/** Whether `node` is `ancestor` itself or one of its descendants. */
+export function isSameOrDescendantOf(node: BaseNode, ancestor: BaseNode): boolean {
+  let current: BaseNode | null = node;
+
+  while (current) {
+    if (current === ancestor) {
+      return true;
+    }
+    current = current.parent;
+  }
+
+  return false;
+}

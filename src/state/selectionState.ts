@@ -9,6 +9,8 @@ import {
 import {
   bannerHasDisclaimerCandidates,
   buildBannerDisclaimerIndex,
+  hasOnlyHiddenPluginDisclaimers,
+  isKnownDisclaimerNode,
   findContainingDisclaimerForSelection,
   findDetectedDisclaimerForBannerSelection,
   isProbableBannerSelectionFrame,
@@ -19,10 +21,17 @@ import {
   type BannerDisclaimerIndex,
 } from "../figma/disclaimerDetection";
 import {
+  canReplaceInstanceDisclaimer,
+  findReplacementOverlayForInstance,
+} from "../figma/instanceDisclaimer";
+import {
+  findOutermostInstanceAncestor,
   isAttached,
   isFrameLike,
   isInsideInstance,
+  isNodeReadable,
   isResizable,
+  isVisibleOnPage,
 } from "../figma/nodeGuards";
 import type { BannerFrame, ResizableNode } from "../figma/nodeGuards";
 import type { PluginState } from "../ui/messages";
@@ -48,10 +57,31 @@ function buildInstanceOverrideState(): PluginState {
   };
 }
 
+function buildHiddenLayerState(): PluginState {
+  return {
+    type: "invalid",
+    error: getCopy("plugin.errors.hiddenLayer"),
+    presets: DISCLAIMER_PRESETS,
+  };
+}
+
 function buildAddMissingState(bannerFrame: BannerFrame): PluginState {
   // Adding a node inside a component instance always fails in Figma; refuse
   // upfront with a clear message instead of a raw override error on apply.
   if (bannerFrame.type === "INSTANCE" || isInsideInstance(bannerFrame)) {
+    // The instance's built-in disclaimer was already replaced by an overlay
+    // next to it: point there instead of suggesting to detach the instance.
+    const instance =
+      findOutermostInstanceAncestor(bannerFrame) ||
+      (bannerFrame.type === "INSTANCE" ? bannerFrame : null);
+    if (instance && findReplacementOverlayForInstance(instance)) {
+      return {
+        type: "invalid",
+        error: getCopy("plugin.errors.instanceDisclaimerReplaced"),
+        feedbackTone: "info",
+        presets: DISCLAIMER_PRESETS,
+      };
+    }
     return buildInstanceOverrideState();
   }
 
@@ -69,6 +99,7 @@ function buildAddMissingState(bannerFrame: BannerFrame): PluginState {
       detectedPresetKey: null,
       isText: false,
       hasAutoLayout: nodeHasAutoLayout(bannerFrame),
+      replacesInstanceDisclaimer: false,
     },
     presets: DISCLAIMER_PRESETS,
   };
@@ -83,6 +114,17 @@ function buildBannerWithoutResolvedDisclaimerState(
   bannerFrame: BannerFrame,
   index: BannerDisclaimerIndex
 ): PluginState {
+  // Only switched-off disclaimers: neither add a second one on top nor guess
+  // another layer — ask the designer to switch the right one on.
+  if (hasOnlyHiddenPluginDisclaimers(index)) {
+    return {
+      type: "invalid",
+      error: getCopy("plugin.errors.onlyHiddenDisclaimers"),
+      feedbackTone: "info",
+      presets: DISCLAIMER_PRESETS,
+    };
+  }
+
   return bannerHasDisclaimerCandidates(bannerFrame, index)
     ? buildDetectionInfoState()
     : buildAddMissingState(bannerFrame);
@@ -92,9 +134,22 @@ function buildResizeState(
   disclaimerNode: ResizableNode,
   bannerFrame: BannerFrame
 ): PluginState {
-  // Instance internals cannot be resized; tell the user before they click.
+  // Instance internals cannot be resized in place. A plugin-made SVG built
+  // into a component is replaced by an overlay on apply; anything else (or a
+  // layer the component already switched off) is explained before the click.
+  let replacesInstanceDisclaimer = false;
   if (isInsideInstance(disclaimerNode)) {
-    return buildInstanceOverrideState();
+    if (
+      !isVisibleOnPage(disclaimerNode) &&
+      disclaimerNode.type !== "TEXT" &&
+      isKnownDisclaimerNode(disclaimerNode)
+    ) {
+      return buildHiddenLayerState();
+    }
+    if (!canReplaceInstanceDisclaimer(disclaimerNode, bannerFrame)) {
+      return buildInstanceOverrideState();
+    }
+    replacesInstanceDisclaimer = true;
   }
 
   const disclaimerArea = disclaimerNode.width * disclaimerNode.height;
@@ -128,14 +183,23 @@ function buildResizeState(
       detectedPresetKey,
       isText: disclaimerNode.type === "TEXT",
       hasAutoLayout: nodeHasAutoLayout(disclaimerNode),
+      replacesInstanceDisclaimer,
     },
     presets: DISCLAIMER_PRESETS,
   };
 }
 
+function readSelectionId(node: SceneNode): string | null {
+  try {
+    return node.id;
+  } catch {
+    return null;
+  }
+}
+
 export function buildState(selection: readonly SceneNode[]): PluginState {
   const state = buildStateForSelection(selection);
-  state.selectionId = selection.length === 1 ? selection[0].id : null;
+  state.selectionId = selection.length === 1 ? readSelectionId(selection[0]) : null;
   return state;
 }
 
@@ -155,6 +219,13 @@ function buildStateForSelection(
 
   const sceneNode = selection[0];
 
+  // A layer hidden inside a component instance cannot be inspected at all
+  // (Figma throws on any property access while invisible instance children
+  // are skipped), so classify it before touching its properties.
+  if (!isNodeReadable(sceneNode)) {
+    return buildHiddenLayerState();
+  }
+
   // A stale selection can reference a node the user already deleted.
   if (!isAttached(sceneNode)) {
     return {
@@ -162,6 +233,12 @@ function buildStateForSelection(
       error: getCopy("plugin.errors.selectionChanged"),
       presets: DISCLAIMER_PRESETS,
     };
+  }
+
+  // Hidden layers (or layers under a hidden parent, e.g. a glyph of a
+  // switched-off disclaimer type) are never resized.
+  if (!isVisibleOnPage(sceneNode)) {
+    return buildHiddenLayerState();
   }
 
   if (isTopLevelFrame(sceneNode)) {

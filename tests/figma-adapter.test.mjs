@@ -373,6 +373,42 @@ test("resizeExistingDisclaimer resizes a text node and marks plugin data", () =>
   );
 });
 
+test("resizeExistingDisclaimer reaches the target when a hug banner changes with the disclaimer", () => {
+  const node = makeFakeNode({
+    name: "disclaimer copy",
+    type: "TEXT",
+    width: 300,
+    height: 20,
+  });
+  const banner = makeFakeNode({
+    name: "Hug banner",
+    type: "FRAME",
+    width: 300,
+    height: 220,
+    layoutMode: "VERTICAL",
+    children: [node],
+  });
+  linkTree(banner);
+
+  node.resizeWithoutConstraints = (width, height) => {
+    const heightDelta = height - node.height;
+    node.width = width;
+    node.height = height;
+    banner.height += heightDelta;
+  };
+
+  const outcome = features.resizeExistingDisclaimer({
+    node,
+    bannerFrame: banner,
+    targetPercent: 10,
+    assetGroupKey: "Не является лекарством",
+    presetKey: "bad_static_10",
+  });
+
+  assert.equal(outcome.actualPercent, 10);
+  assert.ok(Math.abs((node.width * node.height) / (banner.width * banner.height) - 0.1) < 0.0001);
+});
+
 test("addDisclaimerToBody sizes against the outer banner when a nested frame is selected", async () => {
   const { figma } = makeFakeFigma();
   const text = makeFakeNode({ name: "copy", type: "TEXT", width: 300, height: 20 });

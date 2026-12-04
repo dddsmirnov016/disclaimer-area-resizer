@@ -29,6 +29,12 @@ export interface SelectionInfo {
   detectedPresetKey: string | null;
   isText: boolean;
   hasAutoLayout: boolean;
+  /**
+   * The detected disclaimer is built into a component instance: applying
+   * switches it off and places a plugin overlay instead. Always `false` in
+   * `add-missing` mode.
+   */
+  replacesInstanceDisclaimer: boolean;
 }
 
 export interface PluginState {

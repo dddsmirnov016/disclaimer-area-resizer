@@ -2,7 +2,11 @@
 
 import { formatCopy, getCopy, pluralizeVariantWord } from "./core/copy";
 import { formatRuNumber, formatRuPercent } from "./core/format";
-import { getPresetAndAssetGroup, getTargetPercent } from "./core/presets";
+import {
+  DISCLAIMER_PRESETS,
+  getPresetAndAssetGroup,
+  getTargetPercent,
+} from "./core/presets";
 import { addDisclaimerToBody, addDisclaimerToImage, placeDisclaimerOverImage } from "./features/addMissing";
 import { createAllDisclaimerVariants } from "./features/createAllVariants";
 import { resizeExistingDisclaimer } from "./features/resizeExisting";
@@ -35,7 +39,20 @@ function resolveAreaBannerFrame(hostFrame: BannerFrame): BannerFrame {
 }
 
 function sendState(): void {
-  figma.ui.postMessage(buildState(figma.currentPage.selection));
+  let state;
+  try {
+    state = buildState(figma.currentPage.selection);
+  } catch {
+    // Never leave the panel showing the previous selection: an unexpected
+    // Figma error while inspecting the selection becomes a neutral state.
+    state = {
+      type: "invalid" as const,
+      error: getCopy("plugin.errors.selectionChanged"),
+      presets: DISCLAIMER_PRESETS,
+      selectionId: null,
+    };
+  }
+  figma.ui.postMessage(state);
 }
 
 function postError(message: string): void {
@@ -209,6 +226,23 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
               targetPercent,
             });
       actionLabel = getCopy("plugin.actions.added");
+    }
+
+    // The panel and every later Apply measure this disclaimer with the same
+    // resolver; if it names another basis (e.g. the whole card around the
+    // selected image block), fit once now so a second Apply changes nothing.
+    const resolvedBannerFrame = resolveDisclaimerAreaBannerFrame(
+      result.node,
+      findBannerFrame(hostFrame) ?? hostFrame
+    );
+    if (resolvedBannerFrame !== areaBannerFrame) {
+      result = resizeExistingDisclaimer({
+        node: result.node,
+        bannerFrame: resolvedBannerFrame,
+        targetPercent,
+        assetGroupKey,
+        presetKey: msg.presetKey,
+      });
     }
   } else {
     let resizeNode: ResizableNode | null = null;

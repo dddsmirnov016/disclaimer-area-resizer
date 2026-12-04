@@ -7,6 +7,7 @@
 - `resizeExisting.ts` resizes an existing disclaimer layer to the requested target area, swapping in a better-fitting SVG variant when it needs to regenerate a plugin-created disclaimer.
 - `addMissing.ts` creates a missing SVG disclaimer in the body area or over the primary image, picking the asset group's variant that best fits the computed target area before creating the node.
 - `createAllVariants.ts` duplicates the selected banner and creates one variant per unique disclaimer asset group.
+- `replaceInstanceDisclaimer.ts` replaces a disclaimer built into a component instance with a plugin overlay (chosen type, best-fitting variant, built-in look) and switches the built-in layer off last; `resizeExisting.ts` delegates to it for every node inside an instance.
 
 ## Safe-change rules
 

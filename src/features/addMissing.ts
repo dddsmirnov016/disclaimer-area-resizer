@@ -7,11 +7,14 @@ import { getCopy } from "../core/copy";
 import { pickBestAssetVariant } from "../core/presets";
 import type { ResizeOutcome } from "../core/types";
 import { findBodyContainer, findMainImageNode } from "../figma/bannerDetection";
-import { createDisclaimerNode, markDisclaimerNode } from "../figma/disclaimerMutation";
+import {
+  createDisclaimerNode,
+  markDisclaimerNode,
+  placeDisclaimerOverlay,
+} from "../figma/disclaimerMutation";
 import { resizeSvgNodeToFrame } from "../figma/disclaimerSvg";
 import {
   getAutoLayoutPadding,
-  setAbsolutePositioningIfParentHasAutoLayout,
   setLayoutPositioning,
   setLayoutSizingFixed,
 } from "../figma/layout";
@@ -114,20 +117,7 @@ function placeDisclaimerAtOverlayFrame(params: {
   const { bannerFrame, hostFrame, node, assetGroupKey, presetKey, overlayFrame } =
     params;
 
-  setLayoutSizingFixed(node, "proportional");
-  hostFrame.appendChild(node);
-  setAbsolutePositioningIfParentHasAutoLayout(node, hostFrame);
-  resizeSvgNodeToFrame(node, overlayFrame.width, overlayFrame.height);
-  node.x = overlayFrame.x;
-  node.y = overlayFrame.y;
-
-  if ("constraints" in node) {
-    (node as SceneNode & { constraints: Constraints }).constraints = {
-      horizontal: "STRETCH",
-      vertical: "MAX",
-    };
-  }
-
+  placeDisclaimerOverlay({ parent: hostFrame, node, frame: overlayFrame });
   markDisclaimerNode(node, assetGroupKey, presetKey);
 
   return {

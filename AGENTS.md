@@ -8,7 +8,7 @@ This repository contains the Figma plugin **Disclaimer Area Resizer**. The plugi
 | --- | --- |
 | Remote | `origin` |
 | Default branch | `main` |
-| Local owner path | `/Users/dddsmirnov/Documents/Dev/disclaimer-area-resizer` |
+| Local owner path | `/Users/dddsmirnov/Documents/Projects/Razmer diskleymera` |
 | Figma entrypoint | `dist/main.js` |
 | Figma UI | `src/ui.html` |
 
@@ -79,7 +79,8 @@ Template placeholders use `{name}` syntax, for example `{width}`, `{height}`, `{
 - Guard node capabilities with helpers from `src/figma/nodeGuards.ts` before reading or writing type-specific fields.
 - Only set `layoutPositioning = "ABSOLUTE"` through the guarded layout helper.
 - Use `figma.createNodeFromSvg` for generated disclaimers and mark them with shared plugin data.
-- Preserve shared plugin data namespace and keys: `disclaimerAreaResizer`, `assetKey`, `presetKey`.
+- Preserve shared plugin data namespace and keys: `disclaimerAreaResizer`, `assetKey`, `presetKey`, `areaFrameDepth`, `areaHostProperty`.
+- Never detach or edit component instances. A disclaimer built into an instance is only switched off through the instance's own boolean property that its layer references (`componentPropertyReferences.visible` → `setProperties`), with a plain visibility override as fallback; the replacement overlay goes into the instance's parent frame (`src/figma/instanceDisclaimer.ts`).
 - Do not introduce network access; the manifest currently allows no domains.
 
 ## Adding Or Changing Presets And SVG Assets
@@ -117,7 +118,11 @@ Adding a new proportion variant to an existing group only requires dropping anot
 - `Поверх картинки` checked: place at the bottom of the largest visible image-fill area.
 - `Создать все типы` checked: duplicate the original banner to the right and add one disclaimer variant per unique asset group.
 - Create-all mode must not mutate the original banner.
-- Resizing an existing plugin-generated disclaimer to a very different target area re-picks the best-fitting SVG variant for the new size and swaps it in (`replaceGeneratedDisclaimerNode`), instead of stretching the previously chosen variant.
+- Resizing an existing plugin-generated disclaimer to a very different target area re-picks the best-fitting SVG variant for the new size and swaps it in (`replaceGeneratedDisclaimerNode`), instead of stretching the previously chosen variant. The swap keeps the old layer's look (background, glyph fills/opacity — `copyDisclaimerAppearance`) and, for bottom-pinned layers (vertical constraint `MAX`) in the lower half of their frame, its bottom edge (never moving above the frame top). Picking another type for a generated disclaimer swaps in that type's SVG instead of relabelling the old artwork. Layers bound to component properties (e.g. disclaimers inside a main component) are never regenerated — they are resized in place so the binding survives, and switching their type is refused with a clear message (the type is chosen through the component's own layers).
+- Percent basis (`resolveDisclaimerAreaBannerFrame`): the nearest **ad unit** above the disclaimer (`walkAdUnitAncestors`) — a frame where the branch holding the disclaimer leads the media (≥25 % of the frame) and a **copy block** sits on one side of that media: a container sibling (e.g. the card's «Bottom»/«Info») with ≥2 visible texts (size labels like «300×250» excluded) whose summed ink is ≥5 % of the frame. The walk stops — and the old rule applies — when the branch is already a complete banner (its own copy over its media) or a neighbour is a banner/card of its own (its own media ≥10 % of it, or its own full background at banner size): holders, feeds, slides, rows, grids and carousels are presentations, not ad units. Loose text layers around a banner (a size label above, a caption below) never count as ad copy. Otherwise the nearest frame with a primary image; otherwise the banner. Adding a disclaimer re-checks the basis with the same rule and fits once, so a second Apply changes nothing.
+- Hidden layers are never disclaimer candidates and are never resized: only what is visible is detected, matched or resized (e.g. the three switched-off types left in a detached `Meta` frame are ignored). A banner whose plugin disclaimers are all hidden asks to switch one on instead of adding a second one or guessing another layer (e.g. a headline «Займ…»). A frame named like a disclaimer but led by an image (an image block named «Дисклеймер») is a banner, never the disclaimer.
+- Disclaimer built into a component instance (e.g. the library `Meta` overlay on «Product Snippet Old» cards): it is detected like any plugin disclaimer and the panel shows a hint. On apply the plugin places the chosen type's best-fitting SVG right after the outermost instance (same x, width and bottom edge as the built-in layer, styled like it), then switches the built-in layer off via its component property. The percent basis is the ad unit (the whole card), or the nearest editable frame with media outside instances; the overlay remembers that frame as `areaFrameDepth` plus the switched-off property as `areaHostProperty`. Both are trusted only while the overlay still sits right after its host instance, on top of it, with that property still off (`findOverlayHostInstance`); a moved or pasted overlay falls back to the ordinary rule. Re-applying keeps such an overlay's bottom edge on the built-in baseline, and a card that shrinks when the built-in is switched off gets one re-fit pass. Live text disclaimers inside instances, hidden layers, and cards that are themselves instances are refused with a clear message; selecting the instance after replacement points to the overlay.
+- With `figma.skipInvisibleInstanceChildren = true`, any property access on a layer hidden inside an instance throws. Never read a built-in disclaimer after switching it off (check the owner instance's `componentProperties` instead), and classify unreadable selections before inspecting them (`isNodeReadable`).
 
 ## Testing Expectations
 
@@ -138,7 +143,8 @@ Manual Figma smoke tests after runtime changes:
 - add a missing body disclaimer;
 - add a missing image-overlay disclaimer;
 - create all variants from a selected banner;
-- test horizontal image-left/image-right and vertical image-top layouts.
+- test horizontal image-left/image-right and vertical image-top layouts;
+- select a «Product Snippet Old» card with a disclaimer built into its `Meta` instance: the panel shows the type, the percent of the whole card and the component hint; apply, re-apply, switch the type and undo — the built-in layer is switched off, the overlay looks like it and stays on the image bottom.
 
 ## Local Figma Setup
 

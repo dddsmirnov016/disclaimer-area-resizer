@@ -6,6 +6,7 @@
 
 - `selectionState.ts` classifies the selection as empty, invalid, resize-existing, or add-missing.
 - It attaches banner/disclaimer sizes, current area percentage, lock errors, and preset metadata.
+- `replacesInstanceDisclaimer` tells the UI that applying will switch off a disclaimer built into a component instance and place a plugin overlay instead.
 
 ## Safe-change rules
 

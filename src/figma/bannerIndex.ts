@@ -28,6 +28,12 @@ function hasHeuristicDisclaimerName(node: BaseNode): boolean {
 export interface BannerDisclaimerIndex {
   readonly pluginDisclaimers: readonly ResizableNode[];
   readonly heuristicDisclaimers: readonly ResizableNode[];
+  /**
+   * Plugin-made disclaimers that are hidden (e.g. switched-off types of a
+   * detached component). Never resolved as the disclaimer, but their presence
+   * means the banner is not "without a disclaimer" either.
+   */
+  readonly hiddenPluginDisclaimerCount?: number;
 }
 
 export interface BannerIndex extends BannerDisclaimerIndex {
@@ -100,7 +106,7 @@ function isLikelyBodyName(node: BaseNode): boolean {
   );
 }
 
-function hasImageOrVideoFill(node: SceneNode): boolean {
+export function hasImageOrVideoFill(node: SceneNode): boolean {
   if (!("fills" in node)) return false;
   const fills = (node as { fills: readonly Paint[] | PluginAPI["mixed"] })
     .fills;
@@ -258,6 +264,7 @@ export function buildBannerIndex(bannerFrame: BannerFrame): BannerIndex {
   const reader = new PluginDataReader();
   const pluginCandidates: ResizableNode[] = [];
   const heuristicCandidates: ResizableNode[] = [];
+  let hiddenPluginDisclaimerCount = 0;
   const bannerArea = bannerFrame.width * bannerFrame.height;
   const bannerBounds = getAbsoluteBounds(bannerFrame);
   const bannerVisible = bannerFrame.visible !== false;
@@ -323,8 +330,15 @@ export function buildBannerIndex(bannerFrame: BannerFrame): BannerIndex {
     }
 
     if (isResizable(node)) {
+      // Hidden plugin disclaimers (e.g. the other types of a detached
+      // component, switched off) are not candidates: only what is visible
+      // on the banner can be the disclaimer to resize.
       if (isPluginCreatedDisclaimerCandidate(node, reader)) {
-        pluginCandidates.push(node);
+        if (parentVisible) {
+          pluginCandidates.push(node);
+        } else {
+          hiddenPluginDisclaimerCount += 1;
+        }
       }
       if (
         parentVisible &&
@@ -359,6 +373,7 @@ export function buildBannerIndex(bannerFrame: BannerFrame): BannerIndex {
       ),
       bannerFrame
     ),
+    hiddenPluginDisclaimerCount,
     bodyContainer: bestBody,
     mainImage: bestImage,
     visibleImages,

@@ -6,7 +6,7 @@
 
 - `messages.ts` defines inbound/outbound message shapes and the plugin state payload.
 - `messageValidation.ts` validates and normalizes messages at the plugin boundary.
-- `app.ts` is the UI runtime: dropdown, metrics, feedback, and `postMessage` bridge. It is bundled into `src/ui.html` at build time.
+- `app.ts` is the UI runtime: dropdown, metrics, feedback, and `postMessage` bridge. It is bundled into `src/ui.html` at build time. For a disclaimer built into a component it shows the `ui.hints.instanceDisclaimer` info line (never over a kept success message).
 - `src/ui.html` holds markup, styles, generated `window.UI_COPY`, and the injected UI script block.
 
 User-visible strings are **not** edited in this folder. They live in [`copy/ru.yml`](../../copy/ru.yml) and are injected into `src/ui.html` as `window.UI_COPY` at build time.

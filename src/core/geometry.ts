@@ -64,6 +64,33 @@ export function calcImageOverlayFrame(
   };
 }
 
+/**
+ * Frame for a plugin overlay that replaces an existing disclaimer layer: keep
+ * the source's x and width, take the height from the target share of the
+ * banner area, and keep the source's bottom edge so the overlay grows upwards
+ * from the same baseline (e.g. the bottom of a product image).
+ */
+export function calcReplacementOverlayFrame(
+  bannerW: number,
+  bannerH: number,
+  targetPercent: number,
+  sourceBounds: Bounds
+): Bounds {
+  const { newWidth, newHeight } = calcAreaWithWidth(
+    bannerW,
+    bannerH,
+    targetPercent,
+    sourceBounds.width
+  );
+
+  return {
+    x: sourceBounds.x,
+    y: sourceBounds.y + sourceBounds.height - newHeight,
+    width: newWidth,
+    height: newHeight,
+  };
+}
+
 export function calcActualPercent(
   nodeArea: number,
   bannerW: number,

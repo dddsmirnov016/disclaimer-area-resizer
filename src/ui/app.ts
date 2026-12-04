@@ -32,6 +32,9 @@ declare global {
           disclaimerNotFound: string;
           selectLayer: string;
         };
+        hints: {
+          instanceDisclaimer: string;
+        };
       };
     };
   }
@@ -324,6 +327,13 @@ function hideFeedback(): void {
   hideInfo();
 }
 
+/** Explain that applying replaces a disclaimer built into a component. */
+function showInstanceHintIfNeeded(): void {
+  if (state?.type === "ready" && state.info?.replacesInstanceDisclaimer) {
+    showInfo(UI.hints.instanceDisclaimer);
+  }
+}
+
 function renderState(msg: PluginState): void {
   state = msg;
 
@@ -387,6 +397,7 @@ function renderState(msg: PluginState): void {
     keepFeedbackOnNextReady = false;
   } else {
     hideFeedback();
+    showInstanceHintIfNeeded();
   }
 }
 
@@ -395,6 +406,7 @@ presetSelect.addEventListener("change", () => {
   syncTriggerText();
   updatePercentColor();
   hideFeedback();
+  showInstanceHintIfNeeded();
 });
 
 createAllInput.addEventListener("change", () => {
