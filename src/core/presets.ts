@@ -107,15 +107,64 @@ export function getPresetAndAssetGroup(presetKey: string): {
   return { preset, assetGroupKey: preset.assetKey };
 }
 
-function findAssetKeyByNodeName(nodeName: string): string | null {
-  const trimmedName = nodeName.trim();
-  if (!trimmedName) return null;
+/**
+ * Collapse every kind of whitespace (non-breaking spaces from typographers,
+ * line breaks) and ignore case, so wording checks see «Не является лекарством»
+ * however it was typeset.
+ */
+export function normalizeDisclaimerText(text: string): string {
+  return text.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/** Legal wordings designers use for each disclaimer type, beyond the asset text. */
+// Order matters: a full BAD disclaimer may also mention contraindications
+// («БАД. Не является лекарственным средством. Имеются противопоказания…»).
+const ASSET_WORDINGS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/не (?:является )?лекарств/, ASSET_NOT_MEDICINE],
+  [/противопоказан|посоветуйтесь с врачом|возможен вред здоровью/, ASSET_MEDICINE],
+  [/изучите (?:все )?условия|финансовые возможности и риски/, ASSET_CREDIT],
+  // «Банкротство (физических лиц / может) (по)влечь…», but not the ad
+  // promise «Банкротство не влечёт потери жилья».
+  // (\b does not work after Cyrillic letters, hence the explicit space.)
+  [/банкротств\S*(?:\s+(?!не\s)\S+){0,3}\s+(?:по)?влеч/, ASSET_BANKRUPTCY],
+];
+
+/**
+ * «Условия кредита/займа» alone is also ad copy («Условия кредита лучше
+ * всех»); it counts as the credit disclaimer only within a full legal sentence.
+ */
+const CREDIT_TERMS_RE = /услови\S* (?:кредит|займ)/;
+const MIN_CREDIT_TERMS_TEXT_LENGTH = 40;
+
+/**
+ * The disclaimer type a text implies: the exact asset wording, or a common
+ * legal variant («БАД. Не является лекарственным средством», «Процедура
+ * банкротства влечёт…»). `null` when the text implies no type.
+ */
+export function inferAssetKeyFromText(text: string): string | null {
+  const normalized = normalizeDisclaimerText(text);
+  if (!normalized) return null;
 
   for (const assetGroupKey of ASSET_GROUP_KEYS) {
-    if (trimmedName.includes(assetGroupKey)) return assetGroupKey;
+    if (normalized.includes(normalizeDisclaimerText(assetGroupKey))) {
+      return assetGroupKey;
+    }
+  }
+  for (const [wording, assetGroupKey] of ASSET_WORDINGS) {
+    if (wording.test(normalized)) return assetGroupKey;
+  }
+  if (
+    CREDIT_TERMS_RE.test(normalized) &&
+    normalized.length >= MIN_CREDIT_TERMS_TEXT_LENGTH
+  ) {
+    return ASSET_CREDIT;
   }
 
   return null;
+}
+
+function findAssetKeyByNodeName(nodeName: string): string | null {
+  return inferAssetKeyFromText(nodeName);
 }
 
 /**

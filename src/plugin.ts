@@ -9,14 +9,18 @@ import {
 } from "./core/presets";
 import { addDisclaimerToBody, addDisclaimerToImage, placeDisclaimerOverImage } from "./features/addMissing";
 import { createAllDisclaimerVariants } from "./features/createAllVariants";
-import { resizeExistingDisclaimer } from "./features/resizeExisting";
+import { fitToTargetShare, isOnTarget } from "./features/fitToTarget";
+import {
+  resizeDisclaimerLayer,
+  resizeExistingDisclaimer,
+} from "./features/resizeExisting";
 import { findBannerFrame } from "./figma/bannerDetection";
 import {
   buildBannerDisclaimerIndex,
   findContainingDisclaimerForSelection,
   findDetectedDisclaimerForBannerSelection,
   findMatchingDisclaimer,
-  isImageLedBannerFrame,
+  predictAddMissingAreaFrame,
   isProbableBannerSelectionFrame,
   resolveDisclaimerAreaBannerFrame,
 } from "./figma/disclaimerDetection";
@@ -25,18 +29,11 @@ import {
   BANNER_DISCLAIMER_DETECTION_ERROR,
   buildState,
 } from "./state/selectionState";
+import { loadFontsForTextEdit } from "./figma/textFonts";
 import { parseUiMessage } from "./ui/messageValidation";
 import type { UiMessage } from "./ui/messages";
 
 declare const __html__: string;
-
-function resolveAreaBannerFrame(hostFrame: BannerFrame): BannerFrame {
-  const index = buildBannerDisclaimerIndex(hostFrame);
-  if (isImageLedBannerFrame(hostFrame, index)) {
-    return hostFrame;
-  }
-  return findBannerFrame(hostFrame) ?? hostFrame;
-}
 
 function sendState(): void {
   let state;
@@ -59,8 +56,8 @@ function postError(message: string): void {
   figma.ui.postMessage({ type: "error", message });
 }
 
-function postSuccess(message: string): void {
-  figma.ui.postMessage({ type: "success", message });
+function postSuccess(message: string, nodeId?: string): void {
+  figma.ui.postMessage({ type: "success", message, nodeId });
 }
 
 function toUserErrorMessage(err: unknown): string {
@@ -86,11 +83,28 @@ function toUserErrorMessage(err: unknown): string {
 function selectAndReport(node: SceneNode, message: string): void {
   figma.currentPage.selection = [node];
   figma.notify(message, { timeout: 4000 });
-  postSuccess(message);
+  postSuccess(message, node.id);
   sendState();
 }
 
-function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): void {
+/** Applied, but the result needs a look (e.g. the legal share was missed). */
+function selectAndWarn(node: SceneNode, message: string): void {
+  figma.currentPage.selection = [node];
+  figma.notify(message, { timeout: 6000, error: true });
+  figma.ui.postMessage({ type: "warning", message, nodeId: node.id });
+  sendState();
+}
+
+/**
+ * Apply the selected preset. Runs synchronously, except when a text
+ * disclaimer needs its fonts loaded first (Figma refuses to edit text layout
+ * otherwise): then it returns a promise that loads them and runs the whole
+ * apply again — re-validating the selection — with those fonts ready.
+ */
+function handleApplyResize(
+  msg: Extract<UiMessage, { type: "apply-resize" }>,
+  fontsReadyFor: SceneNode | null = null
+): Promise<void> | undefined {
   const state = buildState(figma.currentPage.selection);
 
   if (state.type !== "ready" || !state.info) {
@@ -150,11 +164,21 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
       bannerFrame: selectedNode,
       addTarget: msg.addTarget,
     });
-    const resultMessage = formatCopy("plugin.messages.variantsCreated", {
+    const variantVars = {
       count: formatRuNumber(created.count),
       variantWord: pluralizeVariantWord(created.count),
-    });
+      offTarget: formatRuNumber(created.offTargetCount),
+    };
 
+    if (created.offTargetCount > 0) {
+      selectAndWarn(
+        selectedNode,
+        formatCopy("plugin.messages.variantsOffTarget", variantVars)
+      );
+      return;
+    }
+
+    const resultMessage = formatCopy("plugin.messages.variantsCreated", variantVars);
     figma.currentPage.selection = [selectedNode];
     figma.notify(resultMessage, { timeout: 4000 });
     postSuccess(resultMessage);
@@ -185,10 +209,17 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
     }
 
     const hostFrame = selectedNode;
-    const areaBannerFrame = resolveAreaBannerFrame(hostFrame);
+    const areaBannerFrame = predictAddMissingAreaFrame(hostFrame);
     const existingDisclaimer = findMatchingDisclaimer(hostFrame, assetGroupKey);
 
     if (existingDisclaimer) {
+      const loadingFonts =
+        existingDisclaimer === fontsReadyFor
+          ? null
+          : loadFontsForTextEdit(existingDisclaimer);
+      if (loadingFonts) {
+        return loadingFonts.then(() => handleApplyResize(msg, existingDisclaimer));
+      }
       if (msg.addTarget === "image") {
         result = placeDisclaimerOverImage({
           bannerFrame: areaBannerFrame,
@@ -244,6 +275,18 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
         presetKey: msg.presetKey,
       });
     }
+
+    // Adding can grow a hug-height card (the disclaimer joins its text
+    // block): keep fitting until the share holds against the final size.
+    result = {
+      node: result.node,
+      actualPercent: fitToTargetShare({
+        node: result.node,
+        bannerFrame: resolvedBannerFrame,
+        targetPercent,
+        resize: resizeDisclaimerLayer,
+      }),
+    };
   } else {
     let resizeNode: ResizableNode | null = null;
     let bannerFrame = findBannerFrame(selectedNode);
@@ -314,6 +357,13 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
       return;
     }
 
+    const textNode: ResizableNode = resizeNode;
+    const loadingFonts =
+      textNode === fontsReadyFor ? null : loadFontsForTextEdit(textNode);
+    if (loadingFonts) {
+      return loadingFonts.then(() => handleApplyResize(msg, textNode));
+    }
+
     result = resizeExistingDisclaimer({
       node: resizeNode,
       bannerFrame,
@@ -323,14 +373,26 @@ function handleApplyResize(msg: Extract<UiMessage, { type: "apply-resize" }>): v
     });
   }
 
-  const resultMessage = formatCopy("plugin.messages.resizeResult", {
+  const resultVars = {
     action: actionLabel,
     width: formatRuNumber(result.node.width),
     height: formatRuNumber(result.node.height),
     percent: formatRuPercent(result.actualPercent),
-  });
+    target: formatRuPercent(targetPercent),
+  };
 
-  selectAndReport(result.node, resultMessage);
+  if (!isOnTarget(result.actualPercent, targetPercent)) {
+    selectAndWarn(
+      result.node,
+      formatCopy("plugin.messages.resizeOffTarget", resultVars)
+    );
+    return;
+  }
+
+  selectAndReport(
+    result.node,
+    formatCopy("plugin.messages.resizeResult", resultVars)
+  );
 }
 
 // Skip invisible instance internals during traversal: the plugin cannot edit
@@ -383,7 +445,11 @@ figma.ui.on("message", (rawMessage: unknown) => {
     }
 
     if (msg.type === "apply-resize") {
-      handleApplyResize(msg);
+      const pending = handleApplyResize(msg);
+      if (pending) {
+        // Fonts are loading: report a later failure the same way.
+        return pending.catch((err) => postError(toUserErrorMessage(err)));
+      }
     }
   } catch (err) {
     postError(toUserErrorMessage(err));

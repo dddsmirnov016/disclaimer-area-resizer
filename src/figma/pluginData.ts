@@ -14,3 +14,10 @@ export const PLUGIN_DATA_AREA_FRAME_DEPTH_KEY = "areaFrameDepth";
  * host so a pasted/moved overlay is not mistaken for a replacement.
  */
 export const PLUGIN_DATA_AREA_HOST_PROPERTY_KEY = "areaHostProperty";
+
+/**
+ * Set to "1" on every SVG disclaimer the plugin creates. Only such layers (or
+ * legacy plugin SVGs, see `isPluginGeneratedDisclaimer`) may be deleted and
+ * regenerated; a designer's own disclaimer is only ever resized.
+ */
+export const PLUGIN_DATA_GENERATED_KEY = "generated";

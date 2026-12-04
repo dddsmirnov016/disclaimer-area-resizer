@@ -190,6 +190,7 @@ export function makeFakeNode(overrides = {}) {
 
   if ("fills" in overrides) node.fills = overrides.fills;
   if ("cornerRadius" in overrides) node.cornerRadius = overrides.cornerRadius;
+  if ("itemSpacing" in overrides) node.itemSpacing = overrides.itemSpacing;
   if ("layoutSizingHorizontal" in overrides)
     defineStrictLayoutProp(
       node,
@@ -215,8 +216,33 @@ export function makeFakeNode(overrides = {}) {
   if ("layoutGrow" in overrides) node.layoutGrow = overrides.layoutGrow;
   if ("constraints" in overrides) node.constraints = overrides.constraints;
   if ("clipsContent" in overrides) node.clipsContent = overrides.clipsContent;
-  if ("textAutoResize" in overrides)
+  if (node.type === "TEXT") {
+    // Mirrors Figma: editing text layout needs every font of the layer loaded
+    // (enforced only with makeFakeFigma({ strictFonts: true })).
+    node.fontName = overrides.fontName ?? { family: "Inter", style: "Regular" };
+    node.characters = overrides.characters ?? node._raw.name;
+    node.hasMissingFont = overrides.hasMissingFont ?? false;
+    node.getRangeAllFontNames = () => [node.fontName];
+    let textAutoResize = overrides.textAutoResize ?? "WIDTH_AND_HEIGHT";
+    Object.defineProperty(node, "textAutoResize", {
+      get() {
+        return textAutoResize;
+      },
+      set(next) {
+        const fig = globalThis.figma;
+        if (fig && fig.__strictFonts && !fig.__isFontLoaded(node.fontName)) {
+          throw new Error(
+            `in set_textAutoResize: Cannot write to node with unloaded font "${node.fontName.family} ${node.fontName.style}"`
+          );
+        }
+        textAutoResize = next;
+      },
+      enumerable: true,
+      configurable: true,
+    });
+  } else if ("textAutoResize" in overrides) {
     node.textAutoResize = overrides.textAutoResize;
+  }
 
   Object.defineProperty(node, "absoluteTransform", {
     get() {
@@ -356,6 +382,24 @@ function cloneNode(source) {
     strokes: source.strokes,
     componentPropertyReferences: source.componentPropertyReferences,
     componentProperties: source.componentProperties,
+    ...Object.fromEntries(
+      [
+        "layoutSizingHorizontal",
+        "layoutSizingVertical",
+        "layoutPositioning",
+        "layoutAlign",
+        "layoutGrow",
+        "constraints",
+        "clipsContent",
+        "cornerRadius",
+        "itemSpacing",
+        "textAutoResize",
+        "fontName",
+        "characters",
+      ]
+        .filter((key) => key in source)
+        .map((key) => [key, source[key]])
+    ),
   });
   copy._pluginData = {};
   for (const k of Object.keys(source._pluginData)) {
@@ -445,9 +489,19 @@ export function makeFakeFigma(options = {}) {
     selection: options.selection ?? [],
   };
 
+  const loadedFonts = new Set();
+  const fontKey = (font) => `${font.family}::${font.style}`;
+  harness.loadedFonts = loadedFonts;
+
   const figma = {
     currentPage: page,
     skipInvisibleInstanceChildren: options.skipInvisibleInstanceChildren ?? false,
+    mixed: Symbol("mixed"),
+    __strictFonts: Boolean(options.strictFonts),
+    __isFontLoaded: (font) => loadedFonts.has(fontKey(font)),
+    loadFontAsync: async (font) => {
+      loadedFonts.add(fontKey(font));
+    },
     showUI: () => {},
     notify: (message, opts) => {
       harness.notifications.push({ message, options: opts ?? null });

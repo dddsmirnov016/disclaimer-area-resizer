@@ -62,7 +62,7 @@ test("a disclaimer marked by an earlier apply is re-detected with its preset on 
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE, presetKey: "bad_static_10" });
+  await plugin.sendFromUi({ ...APPLY_BASE, presetKey: "bad_static_10" });
 
   const finalState = harness.postedMessages.filter((m) => m.type === "ready").at(-1);
   assert.equal(finalState.info.detectedPresetKey, "bad_static_10");
@@ -80,7 +80,7 @@ test("happy path: apply-resize resizes the disclaimer and reports success", asyn
   const { figma, harness, disclaimer } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ ...APPLY_BASE });
 
   const success = harness.postedMessages.filter((m) => m.type === "success");
   assert.equal(success.length, 1);
@@ -95,7 +95,7 @@ test("unknown preset key produces an error and never creates nodes", async () =>
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE, presetKey: "totally-unknown" });
+  await plugin.sendFromUi({ ...APPLY_BASE, presetKey: "totally-unknown" });
 
   assert.equal(harness.postedMessages.at(-1).type, "error");
   assert.equal(harness.createdNodes.length, 0);
@@ -112,7 +112,7 @@ test("Figma API errors are mapped to a safe message, not leaked verbatim", async
   };
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ ...APPLY_BASE });
 
   const error = harness.postedMessages.filter((m) => m.type === "error").at(-1);
   assert.ok(error, "an error was posted");
@@ -126,8 +126,8 @@ test("double apply (double-click) is handled twice without crashing", async () =
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE });
-  plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ ...APPLY_BASE });
 
   const success = harness.postedMessages.filter((m) => m.type === "success");
   assert.equal(success.length, 2);
@@ -138,8 +138,8 @@ test("rapid request-state then apply-resize stay ordered and consistent", async 
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ type: "request-state" });
-  plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ type: "request-state" });
+  await plugin.sendFromUi({ ...APPLY_BASE });
 
   assert.ok(harness.postedMessages.some((m) => m.type === "success"));
   // last message after a successful apply is a refreshed state snapshot
@@ -150,7 +150,7 @@ test("stale flow: a selection change after success drives the UI back to no-sele
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE });
+  await plugin.sendFromUi({ ...APPLY_BASE });
   assert.ok(harness.postedMessages.some((m) => m.type === "success"));
 
   figma.currentPage.selection = [];
@@ -164,10 +164,10 @@ test("unknown/malformed UI messages are ignored safely", async () => {
   const plugin = await loadPlugin(figma);
   const before = harness.postedMessages.length;
 
-  plugin.sendFromUi({ type: "launch-missiles", payload: 1 });
-  plugin.sendFromUi("not-an-object");
-  plugin.sendFromUi(null);
-  plugin.sendFromUi({ type: "apply-resize" }); // missing presetKey → invalid
+  await plugin.sendFromUi({ type: "launch-missiles", payload: 1 });
+  await plugin.sendFromUi("not-an-object");
+  await plugin.sendFromUi(null);
+  await plugin.sendFromUi({ type: "apply-resize" }); // missing presetKey → invalid
 
   assert.equal(harness.postedMessages.length, before, "no responses for invalid input");
   assert.equal(harness.closed, false);
@@ -177,7 +177,7 @@ test("resize message forwards width/height to figma.ui.resize", async () => {
   const { figma, harness } = makeResizeScenario();
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ type: "resize", width: 432, height: 856 });
+  await plugin.sendFromUi({ type: "resize", width: 432, height: 856 });
 
   assert.deepEqual(harness.resizeCalls.at(-1), { width: 432, height: 856 });
 });
@@ -308,7 +308,7 @@ test("add-missing happy path: apply creates a disclaimer in the body and reports
   const { figma, harness } = makeFakeFigma({ selection: [banner] });
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE, presetKey: "medicine_video_7", addTarget: "body" });
+  await plugin.sendFromUi({ ...APPLY_BASE, presetKey: "medicine_video_7", addTarget: "body" });
 
   const success = harness.postedMessages.filter((m) => m.type === "success");
   assert.equal(success.length, 1);
@@ -328,7 +328,7 @@ test("adding a BAD disclaimer to a nested native ad uses the ad area for size an
   assert.equal(initialState.info.bannerWidth, 195);
   assert.equal(initialState.info.bannerHeight, 325);
 
-  plugin.sendFromUi({
+  await plugin.sendFromUi({
     ...APPLY_BASE,
     presetKey: "bad_static_10",
     addTarget: "body",
@@ -362,7 +362,7 @@ test("adding a BAD disclaimer to a nested native ad uses the ad area for size an
   });
   disclaimer.appendChild(nestedVector);
   figma.currentPage.selection = [nestedVector];
-  plugin.sendFromUi({ type: "request-state" });
+  await plugin.sendFromUi({ type: "request-state" });
 
   const nestedSelectionState = harness.postedMessages
     .filter((message) => message.type === "ready")
@@ -372,7 +372,7 @@ test("adding a BAD disclaimer to a nested native ad uses the ad area for size an
   assert.equal(nestedSelectionState.info.bannerHeight, 325);
   assert.equal(nestedSelectionState.info.currentPercent, 10);
 
-  plugin.sendFromUi({
+  await plugin.sendFromUi({
     ...APPLY_BASE,
     presetKey: "bad_static_10",
     addTarget: "body",
@@ -391,7 +391,7 @@ test("an ordinary nested content frame keeps the outer layout area basis", async
   const { figma, harness } = makeFakeFigma({ selection: [contentFrame] });
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({
+  await plugin.sendFromUi({
     ...APPLY_BASE,
     presetKey: "bad_static_10",
     addTarget: "body",
@@ -430,7 +430,7 @@ test("add-missing with no text container falls back to the banner and adds a dis
   const { figma, harness } = makeFakeFigma({ selection: [banner] });
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({ ...APPLY_BASE, presetKey: "medicine_video_7", addTarget: "body" });
+  await plugin.sendFromUi({ ...APPLY_BASE, presetKey: "medicine_video_7", addTarget: "body" });
 
   const success = harness.postedMessages.filter((m) => m.type === "success").at(-1);
   assert.ok(success, "a success message is posted");
@@ -448,7 +448,7 @@ test("add-missing create-all duplicates the banner per unique asset", async () =
   const { figma, harness } = makeFakeFigma({ selection: [banner] });
   const plugin = await loadPlugin(figma);
 
-  plugin.sendFromUi({
+  await plugin.sendFromUi({
     ...APPLY_BASE,
     presetKey: "medicine_video_7",
     addTarget: "body",

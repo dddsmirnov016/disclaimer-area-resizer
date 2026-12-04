@@ -35,6 +35,12 @@ export interface SelectionInfo {
    * `add-missing` mode.
    */
   replacesInstanceDisclaimer: boolean;
+  /**
+   * How the disclaimer was found: marked by the plugin, matched by its layer
+   * name, or picked by hand. `null` in `add-missing` mode. The UI asks the
+   * designer to double-check name matches and manual picks.
+   */
+  detectionSource: "plugin" | "name" | "manual" | null;
 }
 
 export interface PluginState {
@@ -81,6 +87,8 @@ export type UiMessageType = UiMessage["type"];
 export interface SuccessMessage {
   type: "success";
   message: string;
+  /** Layer the result belongs to; the UI keeps the message while it stays selected. */
+  nodeId?: string;
 }
 
 export interface ErrorMessage {
@@ -88,11 +96,26 @@ export interface ErrorMessage {
   message: string;
 }
 
+/**
+ * The change was applied but needs the designer's attention (e.g. the legal
+ * share was not reached). Stays visible like a success message.
+ */
+export interface WarningMessage {
+  type: "warning";
+  message: string;
+  /** Layer the result belongs to; the UI keeps the message while it stays selected. */
+  nodeId?: string;
+}
+
 export type StateMessage = PluginState & {
   type: "no-selection" | "invalid" | "ready";
 };
 
 /** Messages the plugin sandbox posts back to the UI iframe. */
-export type PluginMessage = StateMessage | SuccessMessage | ErrorMessage;
+export type PluginMessage =
+  | StateMessage
+  | SuccessMessage
+  | WarningMessage
+  | ErrorMessage;
 
 export type PluginMessageType = PluginMessage["type"];

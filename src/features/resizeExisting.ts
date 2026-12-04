@@ -1,10 +1,11 @@
 import { calcActualPercent, calcHeightForTargetArea } from "../core/geometry";
-import { getCopy } from "../core/copy";
+import { formatCopy, getCopy } from "../core/copy";
 import { pickBestAssetVariant } from "../core/presets";
 import type { ResizeOutcome } from "../core/types";
-import { ASSET_GROUP_KEYS } from "../core/presets";
+import { ASSET_GROUP_KEYS, DISCLAIMER_PRESETS } from "../core/presets";
 import {
   hasComponentPropertyBindings,
+  inferDisclaimerAssetKey,
   isPluginGeneratedDisclaimer,
   PLUGIN_DATA_ASSET_KEY,
   PLUGIN_DATA_NAMESPACE,
@@ -13,15 +14,20 @@ import {
   markDisclaimerNode,
   replaceGeneratedDisclaimerNode,
 } from "../figma/disclaimerMutation";
-import { resizeSvgNodeToFrame } from "../figma/disclaimerSvg";
+import { isFlatArtwork, resizeSvgNodeToFrame } from "../figma/disclaimerSvg";
 import { setLayoutSizingFixed } from "../figma/layout";
 import { isInsideInstance } from "../figma/nodeGuards";
 import type { BannerFrame, ResizableNode } from "../figma/nodeGuards";
+import { fitToTargetShare } from "./fitToTarget";
 import { replaceInstanceDisclaimer } from "./replaceInstanceDisclaimer";
 
-const MAX_AUTO_LAYOUT_CORRECTIONS = 8;
-
-function resizeNode(
+/**
+ * Resize a disclaimer layer. Plugin SVGs and pure vector artwork are deformed
+ * (children scale with the frame); a designer's own layer (live text in a
+ * frame, a raster image, an instance) is resized as is, keeping its
+ * children's constraints and clipping untouched.
+ */
+export function resizeDisclaimerLayer(
   node: ResizableNode,
   newWidth: number,
   newHeight: number
@@ -34,7 +40,22 @@ function resizeNode(
     return;
   }
 
-  resizeSvgNodeToFrame(node, newWidth, newHeight);
+  if (isPluginGeneratedDisclaimer(node) || isFlatArtwork(node)) {
+    resizeSvgNodeToFrame(node, newWidth, newHeight);
+    return;
+  }
+
+  if (typeof node.resize !== "function") {
+    throw new Error(getCopy("plugin.errors.disclaimerChangeFailed"));
+  }
+  node.resize(newWidth, newHeight);
+}
+
+function presetLabelForAsset(assetGroupKey: string): string {
+  const preset = Object.values(DISCLAIMER_PRESETS).find(
+    (candidate) => candidate.assetKey === assetGroupKey
+  );
+  return preset ? preset.label : assetGroupKey;
 }
 
 export function resizeExistingDisclaimer(params: {
@@ -64,24 +85,36 @@ export function resizeExistingDisclaimer(params: {
     throw new Error(getCopy("plugin.errors.layerLocked"));
   }
 
-  // A disclaimer bound to a component property (e.g. inside the main
-  // component) cannot be regenerated, so its artwork cannot change type here;
-  // re-marking it would leave the old text labelled as another type.
-  if (node.type !== "TEXT" && hasComponentPropertyBindings(node)) {
-    const storedAssetKey = node.getSharedPluginData(
-      PLUGIN_DATA_NAMESPACE,
-      PLUGIN_DATA_ASSET_KEY
-    );
-    if (
-      ASSET_GROUP_KEYS.includes(storedAssetKey) &&
-      storedAssetKey !== assetGroupKey
-    ) {
-      throw new Error(getCopy("plugin.errors.boundDisclaimerTypeChange"));
+  const shouldRefreshGeneratedSvg =
+    node.type !== "TEXT" && isPluginGeneratedDisclaimer(node);
+
+  // Only a plugin SVG can change its artwork (it is regenerated). Any other
+  // disclaimer keeps its own text, so it must not be labelled with a type its
+  // wording contradicts (live text «Не является лекарством» as «Медицина»).
+  // Without readable wording (an image, outlined text) the designer decides.
+  if (!shouldRefreshGeneratedSvg) {
+    if (node.type !== "TEXT" && hasComponentPropertyBindings(node)) {
+      const storedAssetKey = node.getSharedPluginData(
+        PLUGIN_DATA_NAMESPACE,
+        PLUGIN_DATA_ASSET_KEY
+      );
+      if (
+        ASSET_GROUP_KEYS.includes(storedAssetKey) &&
+        storedAssetKey !== assetGroupKey
+      ) {
+        throw new Error(getCopy("plugin.errors.boundDisclaimerTypeChange"));
+      }
+    }
+
+    const impliedAssetKey = inferDisclaimerAssetKey(node);
+    if (impliedAssetKey && impliedAssetKey !== assetGroupKey) {
+      throw new Error(
+        formatCopy("plugin.errors.disclaimerTextTypeMismatch", {
+          presetLabel: presetLabelForAsset(impliedAssetKey),
+        })
+      );
     }
   }
-
-  const shouldRefreshGeneratedSvg =
-    node.type !== "TEXT" && isPluginGeneratedDisclaimer(node, assetGroupKey);
 
   if (node.type === "TEXT") {
     const textNode = node as TextNode;
@@ -111,28 +144,18 @@ export function resizeExistingDisclaimer(params: {
     : node;
 
   if (!shouldRefreshGeneratedSvg) {
-    resizeNode(node, newWidth, newHeight);
+    resizeDisclaimerLayer(node, newWidth, newHeight);
     markDisclaimerNode(node, assetGroupKey, presetKey);
   }
 
-  for (let attempt = 0; attempt < MAX_AUTO_LAYOUT_CORRECTIONS; attempt += 1) {
-    const actualPercent = calcActualPercent(
-      resizedNode.width * resizedNode.height,
-      bannerFrame.width,
-      bannerFrame.height
-    );
-    if (actualPercent === targetPercent) {
-      break;
-    }
-
-    const corrected = calcHeightForTargetArea(
-      resizedNode.width,
-      bannerFrame.width,
-      bannerFrame.height,
-      targetPercent
-    );
-    resizeNode(resizedNode, corrected.newWidth, corrected.newHeight);
-  }
+  // A hug-sized banner changes with its disclaimer: keep fitting until the
+  // share settles on the target.
+  fitToTargetShare({
+    node: resizedNode,
+    bannerFrame,
+    targetPercent,
+    resize: resizeDisclaimerLayer,
+  });
 
   return {
     node: resizedNode,

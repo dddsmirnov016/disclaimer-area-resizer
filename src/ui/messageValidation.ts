@@ -13,6 +13,7 @@ const PLUGIN_MESSAGE_TYPES = [
   "invalid",
   "ready",
   "success",
+  "warning",
   "error",
 ] as const;
 
@@ -100,6 +101,7 @@ export function isPluginMessage(input: unknown): input is PluginMessage {
 
   switch (input.type) {
     case "success":
+    case "warning":
     case "error":
       return typeof input.message === "string";
     case "no-selection":

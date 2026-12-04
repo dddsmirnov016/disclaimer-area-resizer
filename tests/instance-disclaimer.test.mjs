@@ -515,7 +515,7 @@ test("re-applying a bottom-pinned overlay that sits at the top keeps its top edg
     x: 0,
     y: 20,
     constraints: { horizontal: "STRETCH", vertical: "MAX" },
-    pluginData: { [`${NS}:assetKey`]: ASSETS.bad, [`${NS}:presetKey`]: PRESETS.bad },
+    pluginData: { [`${NS}:assetKey`]: ASSETS.bad, [`${NS}:presetKey`]: PRESETS.bad, [`${NS}:generated`]: "1" },
   });
   const banner = makeFakeNode({ name: "Banner", type: "FRAME", width: 300, height: 250, children: [overlay] });
   linkTree(makeFakeNode({ name: "Page", type: "PAGE", children: [banner] }));

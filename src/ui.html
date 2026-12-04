@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <title></title>
 <!-- @generated-copy:start -->
-<script>window.UI_COPY = {"ui":{"title":"Disclaimer Area Resizer","labels":{"preset":"Дисклеймер","presetAria":"Тип дисклеймера","addToImage":"Поверх изображения","createAll":"Все типы дисклеймеров","disclaimerSize":"Размер дисклеймера","currentPercent":"Текущий процент"},"buttons":{"apply":"Применить","add":"Добавить","create":"Создать","applying":"Применяем…"},"fallbacks":{"disclaimerNotFound":"Не нашли дисклеймер.","selectLayer":"Выделите слой с дисклеймером."},"hints":{"instanceDisclaimer":"Дисклеймер встроен в компонент. При применении плагин выключит его и положит поверх свой слой нужного размера."}}};</script>
+<script>window.UI_COPY = {"ui":{"title":"Disclaimer Area Resizer","labels":{"preset":"Дисклеймер","presetAria":"Тип дисклеймера","layerCaption":"Слой: {name}","newLayerCaption":"Будет добавлен новый слой","basisCaption":"от «{name}» · {width}×{height}","addToImage":"Поверх изображения","createAll":"Все типы дисклеймеров","disclaimerSize":"Размер дисклеймера","currentPercent":"Текущий процент"},"buttons":{"apply":"Применить","add":"Добавить","create":"Создать","applying":"Применяем…"},"fallbacks":{"disclaimerNotFound":"Не нашли дисклеймер.","selectLayer":"Выделите слой с дисклеймером."},"hints":{"instanceDisclaimer":"Дисклеймер встроен в компонент. При применении плагин выключит его и положит поверх свой слой нужного размера.","nameDetected":"Дисклеймер найден по названию слоя. Проверьте, что выбран нужный слой и тип.","manualPick":"Слой выбран вручную. Проверьте, что это дисклеймер и тип указан верно."}}};</script>
 <!-- @generated-copy:end -->
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -246,11 +246,29 @@
     border: 1px solid #e5e5e5;
     border-radius: 8px;
     box-shadow: 0 1px 1px rgba(0,0,0,0.05);
-    padding: 24px;
+    padding: 20px 24px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     min-height: 140px;
+  }
+
+  .metric-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  /* Which layer was found / which frame the percent is measured against. */
+  .metric-caption {
+    font-size: 12px;
+    line-height: 16px;
+    color: #737373;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 16px;
   }
 
   .metric-card-label {
@@ -304,6 +322,12 @@
   .feedback-slot {
     position: relative;
     min-height: 80px;
+  }
+
+  /* A visible message takes space so long warnings push the button down
+     instead of covering it; hidden ones stay out of the flow. */
+  .feedback-slot > .visible {
+    position: static;
   }
 
   .error-box,
@@ -410,15 +434,21 @@
     <div class="metrics" id="metricsBlock">
       <div class="metric-card" id="disclaimerSizeCard">
         <div class="metric-card-label" data-copy="labels.disclaimerSize"></div>
-        <div class="metric-size muted" id="disclaimerVal">
-          <span data-part="w">—</span>
-          <span>×</span>
-          <span data-part="h">—</span>
+        <div class="metric-body">
+          <div class="metric-size muted" id="disclaimerVal">
+            <span data-part="w">—</span>
+            <span>×</span>
+            <span data-part="h">—</span>
+          </div>
+          <div class="metric-caption" id="layerCaption"></div>
         </div>
       </div>
       <div class="metric-card" id="percentCard">
         <div class="metric-card-label" data-copy="labels.currentPercent"></div>
-        <div class="metric-value muted" id="percentVal">—</div>
+        <div class="metric-body">
+          <div class="metric-value muted" id="percentVal">—</div>
+          <div class="metric-caption" id="basisCaption"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -470,7 +500,7 @@
   var UI = window.UI_COPY.ui;
   var state = null;
   var presets = {};
-  var keepFeedbackOnNextReady = false;
+  var keptFeedback = null;
   var lastDetectionIdentity = null;
   var presetSelect = document.getElementById("presetSelect");
   var presetTrigger = document.getElementById("presetTrigger");
@@ -489,6 +519,8 @@
   var disclaimerVal = document.getElementById("disclaimerVal");
   var percentVal = document.getElementById("percentVal");
   var metricsBlock = document.getElementById("metricsBlock");
+  var layerCaption = document.getElementById("layerCaption");
+  var basisCaption = document.getElementById("basisCaption");
   function getUiCopy(path) {
     return path.split(".").reduce((acc, key) => {
       if (acc && typeof acc === "object") {
@@ -707,10 +739,43 @@
     hideSuccess();
     hideInfo();
   }
+  function fillTemplate(template, vars) {
+    return template.replace(
+      /\{(\w+)\}/g,
+      (match, key) => key in vars ? vars[key] : match
+    );
+  }
+  function setCaption(el, text) {
+    el.textContent = text;
+    el.title = text;
+  }
+  function renderCaptions(i) {
+    if (!i) {
+      setCaption(layerCaption, "");
+      setCaption(basisCaption, "");
+      return;
+    }
+    setCaption(
+      layerCaption,
+      i.mode === "add-missing" || !i.disclaimerName ? UI.labels.newLayerCaption : fillTemplate(UI.labels.layerCaption, { name: i.disclaimerName })
+    );
+    setCaption(
+      basisCaption,
+      fillTemplate(UI.labels.basisCaption, {
+        name: i.bannerName,
+        width: formatRuNumberOrDash(i.bannerWidth),
+        height: formatRuNumberOrDash(i.bannerHeight)
+      })
+    );
+  }
   function showInstanceHintIfNeeded() {
-    var _a;
-    if ((state == null ? void 0 : state.type) === "ready" && ((_a = state.info) == null ? void 0 : _a.replacesInstanceDisclaimer)) {
+    if ((state == null ? void 0 : state.type) !== "ready" || !state.info) return;
+    if (state.info.replacesInstanceDisclaimer) {
       showInfo(UI.hints.instanceDisclaimer);
+    } else if (state.info.detectionSource === "name") {
+      showInfo(UI.hints.nameDetected);
+    } else if (state.info.detectionSource === "manual") {
+      showInfo(UI.hints.manualPick);
     }
   }
   function renderState(msg) {
@@ -750,6 +815,7 @@
     if (!i) return;
     applyDetectedPreset(i);
     setMetricsEmpty(false);
+    renderCaptions(i);
     setSizeMetric(
       disclaimerVal,
       i.disclaimerWidth,
@@ -766,9 +832,11 @@
     applyBtn.disabled = false;
     applyBtn.textContent = getIdleButtonLabel();
     syncAddTargetAvailability();
-    if (keepFeedbackOnNextReady) {
-      keepFeedbackOnNextReady = false;
+    if (keptFeedback && keptFeedback.selectionId === null) {
+      keptFeedback = null;
+    } else if (keptFeedback && keptFeedback.selectionId === msg.selectionId) {
     } else {
+      keptFeedback = null;
       hideFeedback();
       showInstanceHintIfNeeded();
     }
@@ -777,6 +845,7 @@
     syncMenuSelection();
     syncTriggerText();
     updatePercentColor();
+    keptFeedback = null;
     hideFeedback();
     showInstanceHintIfNeeded();
   });
@@ -790,6 +859,7 @@
     const key = presetSelect.value;
     applyBtn.disabled = true;
     applyBtn.textContent = UI.buttons.applying;
+    keptFeedback = null;
     hideFeedback();
     const message = {
       type: "apply-resize",
@@ -801,7 +871,7 @@
     parent.postMessage({ pluginMessage: message }, "*");
   });
   window.onmessage = (evt) => {
-    var _a;
+    var _a, _b, _c;
     const msg = (_a = evt.data) == null ? void 0 : _a.pluginMessage;
     if (!msg) return;
     if (msg.type === "no-selection" || msg.type === "invalid" || msg.type === "ready") {
@@ -812,14 +882,21 @@
     if (msg.type === "success") {
       applyBtn.textContent = getIdleButtonLabel();
       applyBtn.disabled = false;
-      keepFeedbackOnNextReady = true;
+      keptFeedback = { selectionId: (_b = msg.nodeId) != null ? _b : null };
       showSuccess(msg.message);
+      return;
+    }
+    if (msg.type === "warning") {
+      applyBtn.textContent = getIdleButtonLabel();
+      applyBtn.disabled = false;
+      keptFeedback = { selectionId: (_c = msg.nodeId) != null ? _c : null };
+      showError(msg.message);
       return;
     }
     if (msg.type === "error") {
       applyBtn.textContent = getIdleButtonLabel();
       applyBtn.disabled = false;
-      keepFeedbackOnNextReady = false;
+      keptFeedback = null;
       showError(msg.message);
     }
   };

@@ -21,6 +21,9 @@ declare global {
         title: string;
         labels: {
           presetAria: string;
+          layerCaption: string;
+          newLayerCaption: string;
+          basisCaption: string;
         };
         buttons: {
           apply: string;
@@ -34,6 +37,8 @@ declare global {
         };
         hints: {
           instanceDisclaimer: string;
+          nameDetected: string;
+          manualPick: string;
         };
       };
     };
@@ -46,7 +51,13 @@ const UI = window.UI_COPY.ui;
 
 let state: PluginState | null = null;
 let presets: Record<string, DisclaimerPreset> = {};
-let keepFeedbackOnNextReady = false;
+/**
+ * Keeps a success/warning visible across the state refreshes that follow an
+ * apply. With a layer id it stays while that layer is selected (Figma fires a
+ * late selectionchange after the plugin selects the result); without one it
+ * survives only the next refresh.
+ */
+let keptFeedback: { selectionId: string | null } | null = null;
 let lastDetectionIdentity: string | null = null;
 
 const presetSelect = document.getElementById("presetSelect") as HTMLSelectElement;
@@ -66,6 +77,8 @@ const infoMsg = document.getElementById("infoMsg") as HTMLDivElement;
 const disclaimerVal = document.getElementById("disclaimerVal") as HTMLDivElement;
 const percentVal = document.getElementById("percentVal") as HTMLDivElement;
 const metricsBlock = document.getElementById("metricsBlock") as HTMLDivElement;
+const layerCaption = document.getElementById("layerCaption") as HTMLDivElement;
+const basisCaption = document.getElementById("basisCaption") as HTMLDivElement;
 
 function getUiCopy(path: string): string {
   return path.split(".").reduce<unknown>((acc, key) => {
@@ -327,10 +340,53 @@ function hideFeedback(): void {
   hideInfo();
 }
 
-/** Explain that applying replaces a disclaimer built into a component. */
+function fillTemplate(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in vars ? vars[key] : match
+  );
+}
+
+function setCaption(el: HTMLElement, text: string): void {
+  el.textContent = text;
+  el.title = text;
+}
+
+/** Which layer was found and which frame the percent is measured against. */
+function renderCaptions(i: SelectionInfo | null): void {
+  if (!i) {
+    setCaption(layerCaption, "");
+    setCaption(basisCaption, "");
+    return;
+  }
+  setCaption(
+    layerCaption,
+    i.mode === "add-missing" || !i.disclaimerName
+      ? UI.labels.newLayerCaption
+      : fillTemplate(UI.labels.layerCaption, { name: i.disclaimerName })
+  );
+  setCaption(
+    basisCaption,
+    fillTemplate(UI.labels.basisCaption, {
+      name: i.bannerName,
+      width: formatRuNumberOrDash(i.bannerWidth),
+      height: formatRuNumberOrDash(i.bannerHeight),
+    })
+  );
+}
+
+/**
+ * Hints that ask for a look before applying: a disclaimer built into a
+ * component (it will be replaced), or one found by its layer name or picked
+ * by hand (the plugin cannot be sure it is the disclaimer).
+ */
 function showInstanceHintIfNeeded(): void {
-  if (state?.type === "ready" && state.info?.replacesInstanceDisclaimer) {
+  if (state?.type !== "ready" || !state.info) return;
+  if (state.info.replacesInstanceDisclaimer) {
     showInfo(UI.hints.instanceDisclaimer);
+  } else if (state.info.detectionSource === "name") {
+    showInfo(UI.hints.nameDetected);
+  } else if (state.info.detectionSource === "manual") {
+    showInfo(UI.hints.manualPick);
   }
 }
 
@@ -376,6 +432,7 @@ function renderState(msg: PluginState): void {
 
   applyDetectedPreset(i);
   setMetricsEmpty(false);
+  renderCaptions(i);
   setSizeMetric(
     disclaimerVal,
     i.disclaimerWidth,
@@ -393,9 +450,12 @@ function renderState(msg: PluginState): void {
   applyBtn.disabled = false;
   applyBtn.textContent = getIdleButtonLabel();
   syncAddTargetAvailability();
-  if (keepFeedbackOnNextReady) {
-    keepFeedbackOnNextReady = false;
+  if (keptFeedback && keptFeedback.selectionId === null) {
+    keptFeedback = null;
+  } else if (keptFeedback && keptFeedback.selectionId === msg.selectionId) {
+    // Same result layer still selected: keep the message.
   } else {
+    keptFeedback = null;
     hideFeedback();
     showInstanceHintIfNeeded();
   }
@@ -405,6 +465,7 @@ presetSelect.addEventListener("change", () => {
   syncMenuSelection();
   syncTriggerText();
   updatePercentColor();
+  keptFeedback = null;
   hideFeedback();
   showInstanceHintIfNeeded();
 });
@@ -420,6 +481,7 @@ applyBtn.addEventListener("click", () => {
 
   applyBtn.disabled = true;
   applyBtn.textContent = UI.buttons.applying;
+  keptFeedback = null;
   hideFeedback();
 
   const message: ApplyResizeMessage = {
@@ -445,14 +507,22 @@ window.onmessage = (evt: MessageEvent<{ pluginMessage?: PluginMessage }>) => {
   if (msg.type === "success") {
     applyBtn.textContent = getIdleButtonLabel();
     applyBtn.disabled = false;
-    keepFeedbackOnNextReady = true;
+    keptFeedback = { selectionId: msg.nodeId ?? null };
     showSuccess(msg.message);
+    return;
+  }
+  if (msg.type === "warning") {
+    // Applied, but off the legal share: keep it visible like a success.
+    applyBtn.textContent = getIdleButtonLabel();
+    applyBtn.disabled = false;
+    keptFeedback = { selectionId: msg.nodeId ?? null };
+    showError(msg.message);
     return;
   }
   if (msg.type === "error") {
     applyBtn.textContent = getIdleButtonLabel();
     applyBtn.disabled = false;
-    keepFeedbackOnNextReady = false;
+    keptFeedback = null;
     showError(msg.message);
   }
 };

@@ -23,15 +23,17 @@ export function setLayoutSizingFixed(
       layoutSizingHorizontal: "FIXED" | "HUG" | "FILL";
     };
     const lNode = node as AutoLayoutChild;
+    // HUG or FILL on the resized axis would let auto-layout override the
+    // size the plugin sets; pin that axis to FIXED.
     if (
       (direction === "height" || direction === "proportional") &&
-      lNode.layoutSizingVertical === "HUG"
+      lNode.layoutSizingVertical !== "FIXED"
     ) {
       lNode.layoutSizingVertical = "FIXED";
     }
     if (
       (direction === "width" || direction === "proportional") &&
-      lNode.layoutSizingHorizontal === "HUG"
+      lNode.layoutSizingHorizontal !== "FIXED"
     ) {
       lNode.layoutSizingHorizontal = "FIXED";
     }

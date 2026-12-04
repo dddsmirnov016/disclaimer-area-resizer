@@ -83,7 +83,7 @@ export async function loadPlugin(figma, html = "<html></html>") {
       if (typeof handler !== "function") {
         throw new Error("plugin did not register a UI message handler");
       }
-      handler(message);
+      return handler(message);
     },
     /** Trigger a Figma `selectionchange` event. */
     fireSelectionChange() {

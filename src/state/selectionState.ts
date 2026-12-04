@@ -9,7 +9,13 @@ import {
 import {
   bannerHasDisclaimerCandidates,
   buildBannerDisclaimerIndex,
+  countBannerLikeChildren,
+  findDetectedDisclaimer,
+  hasHeuristicDisclaimerName,
+  isCreativePickedOnBoard,
+  predictAddMissingAreaFrame,
   hasOnlyHiddenPluginDisclaimers,
+  looksLikeDisclaimerLayer,
   isKnownDisclaimerNode,
   findContainingDisclaimerForSelection,
   findDetectedDisclaimerForBannerSelection,
@@ -85,6 +91,10 @@ function buildAddMissingState(bannerFrame: BannerFrame): PluginState {
     return buildInstanceOverrideState();
   }
 
+  // Name the frame the new disclaimer will actually be measured against
+  // (e.g. the whole card around a selected image block).
+  const basis = predictAddMissingAreaFrame(bannerFrame);
+
   return {
     type: "ready",
     info: {
@@ -92,14 +102,15 @@ function buildAddMissingState(bannerFrame: BannerFrame): PluginState {
       disclaimerName: null,
       disclaimerWidth: null,
       disclaimerHeight: null,
-      bannerName: bannerFrame.name,
-      bannerWidth: round2(bannerFrame.width),
-      bannerHeight: round2(bannerFrame.height),
+      bannerName: basis.name,
+      bannerWidth: round2(basis.width),
+      bannerHeight: round2(basis.height),
       currentPercent: null,
       detectedPresetKey: null,
       isText: false,
       hasAutoLayout: nodeHasAutoLayout(bannerFrame),
       replacesInstanceDisclaimer: false,
+      detectionSource: null,
     },
     presets: DISCLAIMER_PRESETS,
   };
@@ -114,6 +125,17 @@ function buildBannerWithoutResolvedDisclaimerState(
   bannerFrame: BannerFrame,
   index: BannerDisclaimerIndex
 ): PluginState {
+  // A holder/board with several banners: one disclaimer for all of them would
+  // be sized against the holder and land on one banner only.
+  if (countBannerLikeChildren(bannerFrame) >= 2) {
+    return {
+      type: "invalid",
+      error: getCopy("plugin.errors.selectOneBanner"),
+      feedbackTone: "info",
+      presets: DISCLAIMER_PRESETS,
+    };
+  }
+
   // Only switched-off disclaimers: neither add a second one on top nor guess
   // another layer — ask the designer to switch the right one on.
   if (hasOnlyHiddenPluginDisclaimers(index)) {
@@ -128,6 +150,26 @@ function buildBannerWithoutResolvedDisclaimerState(
   return bannerHasDisclaimerCandidates(bannerFrame, index)
     ? buildDetectionInfoState()
     : buildAddMissingState(bannerFrame);
+}
+
+/**
+ * How the disclaimer was found: marked by the plugin (its data or one of its
+ * own layer names), matched only by a disclaimer-like layer name, or picked
+ * by hand.
+ */
+function detectionSourceOf(
+  node: SceneNode
+): "plugin" | "name" | "manual" {
+  if (
+    node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_ASSET_KEY) ||
+    node.name.startsWith("Дисклеймер — ") ||
+    node.name.startsWith("Disclaimer — ")
+  ) {
+    return "plugin";
+  }
+  return hasHeuristicDisclaimerName(node) || isKnownDisclaimerNode(node)
+    ? "name"
+    : "manual";
 }
 
 function buildResizeState(
@@ -184,6 +226,7 @@ function buildResizeState(
       isText: disclaimerNode.type === "TEXT",
       hasAutoLayout: nodeHasAutoLayout(disclaimerNode),
       replacesInstanceDisclaimer,
+      detectionSource: detectionSourceOf(disclaimerNode),
     },
     presets: DISCLAIMER_PRESETS,
   };
@@ -350,6 +393,25 @@ function buildStateForSelection(
     ) {
       return buildBannerWithoutResolvedDisclaimerState(sceneNode, selectionIndex);
     }
+
+    // A whole creative picked on a board (a size in its name, or its own
+    // background with headline/body/button) is a banner, even when it is
+    // small against the board: resize its disclaimer or offer to add one —
+    // never resize the creative itself as a disclaimer.
+    if (isCreativePickedOnBoard(sceneNode)) {
+      const inner = findDetectedDisclaimer(sceneNode, selectionIndex);
+      if (inner) {
+        return buildResizeState(
+          inner,
+          resolveDisclaimerAreaBannerFrame(
+            inner,
+            containingBannerFrame || sceneNode,
+            selectionIndex
+          )
+        );
+      }
+      return buildBannerWithoutResolvedDisclaimerState(sceneNode, selectionIndex);
+    }
   }
 
   const fallbackBannerFrame =
@@ -398,6 +460,16 @@ function buildStateForSelection(
         width: bannerFrame.width,
         height: bannerFrame.height,
       }),
+      presets: DISCLAIMER_PRESETS,
+    };
+  }
+
+  // A hand-picked layer the plugin does not recognize must at least look like
+  // a disclaimer: never a photo, logo or a whole nested banner.
+  if (!looksLikeDisclaimerLayer(sceneNode, bannerFrame)) {
+    return {
+      type: "invalid",
+      error: getCopy("plugin.errors.notADisclaimer"),
       presets: DISCLAIMER_PRESETS,
     };
   }

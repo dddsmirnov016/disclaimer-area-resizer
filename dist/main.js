@@ -26,6 +26,9 @@
       "labels": {
         "preset": "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440",
         "presetAria": "\u0422\u0438\u043F \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430",
+        "layerCaption": "\u0421\u043B\u043E\u0439: {name}",
+        "newLayerCaption": "\u0411\u0443\u0434\u0435\u0442 \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D \u043D\u043E\u0432\u044B\u0439 \u0441\u043B\u043E\u0439",
+        "basisCaption": "\u043E\u0442 \xAB{name}\xBB \xB7 {width}\xD7{height}",
         "addToImage": "\u041F\u043E\u0432\u0435\u0440\u0445 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
         "createAll": "\u0412\u0441\u0435 \u0442\u0438\u043F\u044B \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u043E\u0432",
         "disclaimerSize": "\u0420\u0430\u0437\u043C\u0435\u0440 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430",
@@ -42,7 +45,9 @@
         "selectLayer": "\u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u0441\u043B\u043E\u0439 \u0441 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u043E\u043C."
       },
       "hints": {
-        "instanceDisclaimer": "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u0432\u0441\u0442\u0440\u043E\u0435\u043D \u0432 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442. \u041F\u0440\u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0438 \u043F\u043B\u0430\u0433\u0438\u043D \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442 \u0435\u0433\u043E \u0438 \u043F\u043E\u043B\u043E\u0436\u0438\u0442 \u043F\u043E\u0432\u0435\u0440\u0445 \u0441\u0432\u043E\u0439 \u0441\u043B\u043E\u0439 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430."
+        "instanceDisclaimer": "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u0432\u0441\u0442\u0440\u043E\u0435\u043D \u0432 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442. \u041F\u0440\u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0438 \u043F\u043B\u0430\u0433\u0438\u043D \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442 \u0435\u0433\u043E \u0438 \u043F\u043E\u043B\u043E\u0436\u0438\u0442 \u043F\u043E\u0432\u0435\u0440\u0445 \u0441\u0432\u043E\u0439 \u0441\u043B\u043E\u0439 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430.",
+        "nameDetected": "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u043D\u0430\u0439\u0434\u0435\u043D \u043F\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E \u0441\u043B\u043E\u044F. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u0432\u044B\u0431\u0440\u0430\u043D \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 \u0438 \u0442\u0438\u043F.",
+        "manualPick": "\u0421\u043B\u043E\u0439 \u0432\u044B\u0431\u0440\u0430\u043D \u0432\u0440\u0443\u0447\u043D\u0443\u044E. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u044D\u0442\u043E \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u0438 \u0442\u0438\u043F \u0443\u043A\u0430\u0437\u0430\u043D \u0432\u0435\u0440\u043D\u043E."
       }
     },
     "presets": {
@@ -75,6 +80,9 @@
         "instanceDisclaimerReplaced": "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u044D\u0442\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0443\u0436\u0435 \u0437\u0430\u043C\u0435\u043D\u0451\u043D \u0441\u043B\u043E\u0435\u043C \u043F\u043B\u0430\u0433\u0438\u043D\u0430. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0438\u043B\u0438 \u044D\u0442\u043E\u0442 \u0441\u043B\u043E\u0439.",
         "instanceDisclaimerReplaceFailed": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u0432 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0435. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435.",
         "boundDisclaimerTypeChange": "\u0422\u0438\u043F \u044D\u0442\u043E\u0433\u043E \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430 \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430\u043C\u0438 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0430. \u0412\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0432 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0435 \u0441\u043B\u043E\u0439 \u043D\u0443\u0436\u043D\u043E\u0433\u043E \u0442\u0438\u043F\u0430.",
+        "notADisclaimer": "\u042D\u0442\u043E\u0442 \u0441\u043B\u043E\u0439 \u043D\u0435 \u043F\u043E\u0445\u043E\u0436 \u043D\u0430 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u0438\u043B\u0438 \u0431\u0430\u043D\u043D\u0435\u0440 \u0446\u0435\u043B\u0438\u043A\u043E\u043C.",
+        "selectOneBanner": "\u0412\u043E \u0444\u0440\u0435\u0439\u043C\u0435 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0431\u0430\u043D\u043D\u0435\u0440\u043E\u0432. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u043E\u0434\u0438\u043D \u0431\u0430\u043D\u043D\u0435\u0440.",
+        "disclaimerTextTypeMismatch": "\u0422\u0435\u043A\u0441\u0442 \u044D\u0442\u043E\u0433\u043E \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430 \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u043A \u0442\u0438\u043F\u0443 \xAB{presetLabel}\xBB. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u044D\u0442\u043E\u0442 \u0442\u0438\u043F \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u0435 \u0441\u043B\u043E\u0439.",
         "applyFailed": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F. \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0443\u0435\u043C\u044B\u0439 \u0441\u043B\u043E\u0439 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435.",
         "noBodySpace": "\u0412 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u043C \u043A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440\u0435 \u043D\u0435\u0442 \u043C\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430. \u0423\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440 \u0438\u043B\u0438 \u0441\u043E\u043A\u0440\u0430\u0442\u0438\u0442\u0435 \u0442\u0435\u043A\u0441\u0442.",
         "noImageOrVideo": "\u0412 \u0431\u0430\u043D\u043D\u0435\u0440\u0435 \u043D\u0435\u0442 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0438\u043B\u0438 \u0432\u0438\u0434\u0435\u043E.",
@@ -84,7 +92,8 @@
         "disclaimerChangeFailed": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440.",
         "disclaimerAssetMissing": "\u041D\u0435 \u043D\u0430\u0448\u043B\u0438 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0442\u0438\u043F\u0430. \u041F\u0435\u0440\u0435\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u043F\u043B\u0430\u0433\u0438\u043D.",
         "disclaimerNotResizable": "\u0423 \u044D\u0442\u043E\u0433\u043E \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430 \u043D\u0435\u043B\u044C\u0437\u044F \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0440\u0430\u0437\u043C\u0435\u0440.",
-        "textDisclaimerChangeFailed": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440."
+        "textDisclaimerChangeFailed": "\u041D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C \u0438\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440.",
+        "textDisclaimerMissingFont": "\u0412 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u043C \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0435 \u043D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0448\u0440\u0438\u0444\u0442\u0430. \u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0448\u0440\u0438\u0444\u0442 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u0435 \u0435\u0433\u043E \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435."
       },
       "actions": {
         "applied": "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u043B\u0438",
@@ -93,7 +102,9 @@
       },
       "messages": {
         "resizeResult": "{action}: {width}\xD7{height}\xA0px \u2014 {percent} \u043F\u043B\u043E\u0449\u0430\u0434\u0438 \u0431\u0430\u043D\u043D\u0435\u0440\u0430",
-        "variantsCreated": "\u0421\u043E\u0437\u0434\u0430\u043B\u0438 {count} {variantWord}."
+        "resizeOffTarget": "{action}: {width}\xD7{height}\xA0px, \u043D\u043E \u044D\u0442\u043E {percent} \u043F\u043B\u043E\u0449\u0430\u0434\u0438 \u0432\u043C\u0435\u0441\u0442\u043E {target}. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440\u044B \u0431\u0430\u043D\u043D\u0435\u0440\u0430 \u0438 \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430.",
+        "variantsCreated": "\u0421\u043E\u0437\u0434\u0430\u043B\u0438 {count} {variantWord}.",
+        "variantsOffTarget": "\u0421\u043E\u0437\u0434\u0430\u043B\u0438 {count} {variantWord}, \u043D\u043E \u0432 {offTarget} \u0434\u043E\u043B\u044F \u0434\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440\u0430 \u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u043B\u0430 \u0441 \u043D\u043E\u0440\u043C\u043E\u0439. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0438\u0445."
       },
       "plural": {
         "variant": {
@@ -442,13 +453,38 @@
     if (!hasAssetGroup(preset.assetKey)) return null;
     return { preset, assetGroupKey: preset.assetKey };
   }
-  function findAssetKeyByNodeName(nodeName) {
-    const trimmedName = nodeName.trim();
-    if (!trimmedName) return null;
+  function normalizeDisclaimerText(text) {
+    return text.replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  var ASSET_WORDINGS = [
+    [/не (?:является )?лекарств/, ASSET_NOT_MEDICINE],
+    [/противопоказан|посоветуйтесь с врачом|возможен вред здоровью/, ASSET_MEDICINE],
+    [/изучите (?:все )?условия|финансовые возможности и риски/, ASSET_CREDIT],
+    // «Банкротство (физических лиц / может) (по)влечь…», but not the ad
+    // promise «Банкротство не влечёт потери жилья».
+    // (\b does not work after Cyrillic letters, hence the explicit space.)
+    [/банкротств\S*(?:\s+(?!не\s)\S+){0,3}\s+(?:по)?влеч/, ASSET_BANKRUPTCY]
+  ];
+  var CREDIT_TERMS_RE = /услови\S* (?:кредит|займ)/;
+  var MIN_CREDIT_TERMS_TEXT_LENGTH = 40;
+  function inferAssetKeyFromText(text) {
+    const normalized = normalizeDisclaimerText(text);
+    if (!normalized) return null;
     for (const assetGroupKey of ASSET_GROUP_KEYS) {
-      if (trimmedName.includes(assetGroupKey)) return assetGroupKey;
+      if (normalized.includes(normalizeDisclaimerText(assetGroupKey))) {
+        return assetGroupKey;
+      }
+    }
+    for (const [wording, assetGroupKey] of ASSET_WORDINGS) {
+      if (wording.test(normalized)) return assetGroupKey;
+    }
+    if (CREDIT_TERMS_RE.test(normalized) && normalized.length >= MIN_CREDIT_TERMS_TEXT_LENGTH) {
+      return ASSET_CREDIT;
     }
     return null;
+  }
+  function findAssetKeyByNodeName(nodeName) {
+    return inferAssetKeyFromText(nodeName);
   }
   function detectPresetKeyForDisclaimer(params) {
     const { storedPresetKey, storedAssetKey, nodeName, currentPercent } = params;
@@ -637,11 +673,14 @@
   var PLUGIN_DATA_PRESET_KEY = "presetKey";
   var PLUGIN_DATA_AREA_FRAME_DEPTH_KEY = "areaFrameDepth";
   var PLUGIN_DATA_AREA_HOST_PROPERTY_KEY = "areaHostProperty";
+  var PLUGIN_DATA_GENERATED_KEY = "generated";
 
   // src/figma/bannerIndex.ts
   var HEURISTIC_DISCLAIMER_NAME_RE = /disclaimer|дисклеймер|legal|warning|предупрежд|противопоказан|лекарств|условия кредита|займ|банкротств/i;
+  var HEURISTIC_DISCLAIMER_TEXT_RE = /disclaimer|дисклеймер|legal|warning|предупрежд|противопоказан|посоветуйтесь|проконсультируйтесь|не (?:является )?лекарств|возможен вред здоровью|изучите (?:все )?условия|финансовые возможности/i;
   function hasHeuristicDisclaimerName(node) {
-    return HEURISTIC_DISCLAIMER_NAME_RE.test(node.name);
+    const name = node.name.replace(/\s+/g, " ");
+    return node.type === "TEXT" ? HEURISTIC_DISCLAIMER_TEXT_RE.test(name) || inferAssetKeyFromText(name) !== null : HEURISTIC_DISCLAIMER_NAME_RE.test(name);
   }
   var PluginDataReader = class {
     constructor() {
@@ -894,8 +933,203 @@
     return (index != null ? index : buildBannerIndex(bannerFrame)).mainImage;
   }
 
+  // src/core/adFormats.ts
+  var STANDARD_AD_SIZES = [
+    [120, 600],
+    [160, 600],
+    [180, 150],
+    [200, 200],
+    [240, 400],
+    [240, 600],
+    [250, 250],
+    [300, 50],
+    [300, 250],
+    [300, 300],
+    [300, 500],
+    [300, 600],
+    [320, 50],
+    [320, 100],
+    [320, 250],
+    [320, 480],
+    [336, 280],
+    [468, 60],
+    [480, 320],
+    [640, 100],
+    [640, 200],
+    [660, 82],
+    [728, 90],
+    [970, 90],
+    [970, 250],
+    [1e3, 120],
+    [1080, 1080],
+    [1080, 1350],
+    [1080, 1920],
+    [1200, 628],
+    [1920, 1080]
+  ];
+  var SIZE_IN_NAME_RE = /\d{2,4}\s*[x×хX]\s*\d{2,4}/;
+  function isStandardAdSize(width, height) {
+    return STANDARD_AD_SIZES.some(
+      ([w, h]) => Math.abs(width - w) <= 1 && Math.abs(height - h) <= 1
+    );
+  }
+  function hasSizeInName(name) {
+    return SIZE_IN_NAME_RE.test(name);
+  }
+
+  // src/figma/disclaimerSvg.ts
+  function isFlatArtwork(node) {
+    let artwork = 0;
+    let foreign = false;
+    visitDescendants(node, (child) => {
+      if (foreign) return;
+      if (child.type === "TEXT" || child.type === "INSTANCE") {
+        foreign = true;
+        return;
+      }
+      if (child.type === "VECTOR" || child.type === "BOOLEAN_OPERATION" || hasImageOrVideoFill(child)) {
+        artwork += 1;
+      }
+    });
+    return !foreign && artwork > 0;
+  }
+  function isVectorArtwork(node) {
+    if (hasImageOrVideoFill(node)) return false;
+    let vectors = 0;
+    let foreign = false;
+    visitDescendants(node, (child) => {
+      if (foreign) return;
+      if (child.type === "TEXT" || child.type === "INSTANCE" || hasImageOrVideoFill(child)) {
+        foreign = true;
+        return;
+      }
+      if (child.type === "VECTOR" || child.type === "BOOLEAN_OPERATION") {
+        vectors += 1;
+      }
+    });
+    return !foreign && vectors > 0;
+  }
+  function prepareSvgNodeForDeformation(node) {
+    if ("clipsContent" in node) {
+      try {
+        node.clipsContent = true;
+      } catch (e) {
+      }
+    }
+    visitDescendants(node, (child) => {
+      if ("constraints" in child) {
+        try {
+          child.constraints = {
+            horizontal: "SCALE",
+            vertical: "SCALE"
+          };
+        } catch (e) {
+        }
+      }
+    });
+  }
+  function resizeSvgNodeToFrame(node, width, height) {
+    prepareSvgNodeForDeformation(node);
+    if (!("resize" in node) || typeof node.resize !== "function") {
+      throw new Error(getCopy("plugin.errors.disclaimerChangeFailed"));
+    }
+    node.resize(
+      width,
+      height
+    );
+  }
+  var ROOT_APPEARANCE_KEYS = [
+    "strokes",
+    "strokeWeight",
+    "strokeAlign",
+    "effects",
+    "cornerRadius"
+  ];
+  function withoutBoundVariables(paints) {
+    return paints.map((paint) => {
+      const _a = paint, { boundVariables: _ignored } = _a, rest = __objRest(_a, ["boundVariables"]);
+      return rest;
+    });
+  }
+  function assignFills(target, paints) {
+    const node = target;
+    try {
+      node.fills = paints;
+    } catch (e) {
+      try {
+        node.fills = withoutBoundVariables(paints);
+      } catch (e2) {
+      }
+    }
+  }
+  function readGlyphStyle(node) {
+    var _a;
+    if (!("fills" in node) || !Array.isArray(node.fills)) {
+      return null;
+    }
+    const blend = node;
+    return {
+      fills: node.fills,
+      opacity: typeof blend.opacity === "number" ? blend.opacity : 1,
+      blendMode: (_a = blend.blendMode) != null ? _a : "PASS_THROUGH"
+    };
+  }
+  function findDominantGlyphStyle(source) {
+    const counts = /* @__PURE__ */ new Map();
+    visitDescendants(source, (node) => {
+      if (node.type !== "VECTOR") return;
+      const style = readGlyphStyle(node);
+      if (!style) return;
+      const key = JSON.stringify(style);
+      const entry = counts.get(key);
+      if (entry) {
+        entry.count += 1;
+      } else {
+        counts.set(key, { style, count: 1 });
+      }
+    });
+    let best = null;
+    for (const entry of counts.values()) {
+      if (!best || entry.count > best.count) {
+        best = entry;
+      }
+    }
+    return best ? best.style : null;
+  }
+  function copyDisclaimerAppearance(source, target) {
+    if (source === target) return;
+    const sourceProps = source;
+    const targetProps = target;
+    if ("fills" in source && "fills" in target && Array.isArray(source.fills)) {
+      assignFills(target, source.fills);
+    }
+    for (const key of ROOT_APPEARANCE_KEYS) {
+      if (!(key in source) || !(key in target)) continue;
+      const value = sourceProps[key];
+      if (value === void 0 || typeof value === "symbol") continue;
+      try {
+        targetProps[key] = value;
+      } catch (e) {
+      }
+    }
+    const glyphStyle = findDominantGlyphStyle(source);
+    if (!glyphStyle) return;
+    visitDescendants(target, (node) => {
+      if (node.type !== "VECTOR") return;
+      const glyph = node;
+      if ("fills" in node) assignFills(node, glyphStyle.fills);
+      try {
+        glyph.opacity = glyphStyle.opacity;
+      } catch (e) {
+      }
+      try {
+        glyph.blendMode = glyphStyle.blendMode;
+      } catch (e) {
+      }
+    });
+  }
+
   // src/figma/disclaimerDetection.ts
-  var HEURISTIC_DISCLAIMER_NAME_RE2 = /disclaimer|дисклеймер|legal|warning|предупрежд|противопоказан|лекарств|условия кредита|займ|банкротств/i;
   var MIN_BANNER_SELECTION_AREA_RATIO = 0.4;
   var MIN_PRIMARY_IMAGE_AREA_RATIO = 0.25;
   var MIN_AD_COPY_TEXT_NODES = 2;
@@ -911,21 +1145,38 @@
   var SIDE_TOLERANCE = 2;
   var SIZE_LABEL_RE = /^\s*\d+(?:[.,]\d+)?\s*[x×хX*]\s*\d+/;
   var GENERATED_DISCLAIMER_NAME_PREFIX = "\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u2014 ";
-  function hasHeuristicDisclaimerName2(node) {
-    return HEURISTIC_DISCLAIMER_NAME_RE2.test(node.name);
-  }
   function isMatchingDisclaimer(node, assetKey) {
-    return node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_ASSET_KEY) === assetKey || node.name.includes(assetKey);
+    return node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_ASSET_KEY) === assetKey || normalizeDisclaimerText(node.name).includes(normalizeDisclaimerText(assetKey));
   }
-  function isPluginGeneratedDisclaimer(node, assetKey) {
-    if (hasComponentPropertyBindings(node)) {
+  function isPluginGeneratedDisclaimer(node, _assetKey) {
+    if (node.type !== "FRAME" || hasComponentPropertyBindings(node)) {
       return false;
+    }
+    if (node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_GENERATED_KEY) === "1") {
+      return true;
     }
     const storedAssetKey = node.getSharedPluginData(
       PLUGIN_DATA_NAMESPACE,
       PLUGIN_DATA_ASSET_KEY
     );
-    return storedAssetKey === assetKey || node.name.startsWith("Disclaimer \u2014 ") || node.type === "FRAME" && ASSET_GROUP_KEYS.includes(storedAssetKey) && node.name === GENERATED_DISCLAIMER_NAME_PREFIX + storedAssetKey;
+    const hasGeneratedName = node.name.startsWith("Disclaimer \u2014 ") || ASSET_GROUP_KEYS.some(
+      (assetGroupKey) => node.name === GENERATED_DISCLAIMER_NAME_PREFIX + assetGroupKey
+    );
+    if (hasGeneratedName && isVectorArtwork(node)) return true;
+    return ASSET_GROUP_KEYS.includes(storedAssetKey) && node.children.length > 0 && node.children.every((child) => child.type === "VECTOR") && getAssetGroupGlyphCounts(storedAssetKey).has(node.children.length);
+  }
+  var glyphCountCache = /* @__PURE__ */ new Map();
+  function getAssetGroupGlyphCounts(assetGroupKey) {
+    let counts = glyphCountCache.get(assetGroupKey);
+    if (!counts) {
+      counts = new Set(
+        getAssetGroupVariants(assetGroupKey).map(
+          (variant) => (variant.svg.match(/<path\b/g) || []).length
+        )
+      );
+      glyphCountCache.set(assetGroupKey, counts);
+    }
+    return counts;
   }
   function isPluginCreatedDisclaimerCandidate2(node) {
     return Boolean(
@@ -1105,9 +1356,9 @@
     }
     return false;
   }
-  function walkAdUnitAncestors(disclaimerNode, fallbackBannerFrame) {
-    let branchMedia = [];
-    let branchTexts = [];
+  function walkAdUnitAncestors(disclaimerNode, fallbackBannerFrame, initialBranch) {
+    let branchMedia = initialBranch ? [...initialBranch.media] : [];
+    let branchTexts = initialBranch ? [...initialBranch.texts] : [];
     let nearestEditableMediaFrame = null;
     let previous = disclaimerNode;
     let current = disclaimerNode.parent;
@@ -1278,13 +1529,18 @@
       }
       current = current.parent;
     }
+    for (let ancestor = disclaimerNode.parent; ancestor && ancestor !== fallbackBannerFrame && ancestor.type !== "PAGE"; ancestor = ancestor.parent) {
+      if (isFrameLike(ancestor) && isBoardLike(ancestor.parent) && isCreativeOnBoard(ancestor, disclaimerNode)) {
+        return ancestor;
+      }
+    }
     return fallbackBannerFrame;
   }
   function isProbableBannerSelectionFrame(selectedFrame, containingBannerFrame, index) {
     if (isPluginCreatedDisclaimerCandidate2(selectedFrame)) {
       return false;
     }
-    if (hasHeuristicDisclaimerName2(selectedFrame) && !bannerHasDisclaimerCandidates(selectedFrame, index) && !isImageLedBannerFrame(selectedFrame, index)) {
+    if (hasHeuristicDisclaimerName(selectedFrame) && !bannerHasDisclaimerCandidates(selectedFrame, index) && !isImageLedBannerFrame(selectedFrame, index)) {
       return false;
     }
     if (!containingBannerFrame) {
@@ -1322,128 +1578,218 @@
     if (node.name.startsWith("Disclaimer \u2014 ")) {
       return true;
     }
-    return ASSET_GROUP_KEYS.some((assetGroupKey) => node.name.includes(assetGroupKey));
-  }
-
-  // src/figma/disclaimerSvg.ts
-  function prepareSvgNodeForDeformation(node) {
-    if ("clipsContent" in node) {
-      try {
-        node.clipsContent = true;
-      } catch (e) {
-      }
-    }
-    visitDescendants(node, (child) => {
-      if ("constraints" in child) {
-        try {
-          child.constraints = {
-            horizontal: "SCALE",
-            vertical: "SCALE"
-          };
-        } catch (e) {
-        }
-      }
-    });
-  }
-  function resizeSvgNodeToFrame(node, width, height) {
-    prepareSvgNodeForDeformation(node);
-    if (!("resize" in node) || typeof node.resize !== "function") {
-      throw new Error(getCopy("plugin.errors.disclaimerChangeFailed"));
-    }
-    node.resize(
-      width,
-      height
+    const name = normalizeDisclaimerText(node.name);
+    return ASSET_GROUP_KEYS.some(
+      (assetGroupKey) => name.includes(normalizeDisclaimerText(assetGroupKey))
     );
   }
-  var ROOT_APPEARANCE_KEYS = [
-    "strokes",
-    "strokeWeight",
-    "strokeAlign",
-    "effects",
-    "cornerRadius"
-  ];
-  function withoutBoundVariables(paints) {
-    return paints.map((paint) => {
-      const _a = paint, { boundVariables: _ignored } = _a, rest = __objRest(_a, ["boundVariables"]);
-      return rest;
+  var MAX_PICKED_LAYER_AREA_RATIO = 0.35;
+  var MAX_PICKED_LAYER_HEIGHT_RATIO = 0.35;
+  var THIN_LAYER_ASPECT = 3;
+  var RASTER_BAND_MIN_ASPECT = 2.5;
+  var MAX_PICKED_LAYER_GROWTH = 2;
+  var CREATIVE_MIN_TEXTS = 3;
+  var FULL_COVER_SHARE = 0.9;
+  var MAX_PRESET_SHARE = Math.max(
+    ...Object.values(DISCLAIMER_PRESETS).map((preset) => {
+      var _a;
+      return (_a = preset.percent) != null ? _a : 0;
+    })
+  ) / 100;
+  function containsMedia(node) {
+    if (hasImageOrVideoFill(node)) return true;
+    let found = false;
+    visitDescendants(node, (child) => {
+      if (!found && child.visible !== false && hasImageOrVideoFill(child)) {
+        found = true;
+      }
     });
+    return found;
   }
-  function assignFills(target, paints) {
-    const node = target;
-    try {
-      node.fills = paints;
-    } catch (e) {
-      try {
-        node.fills = withoutBoundVariables(paints);
-      } catch (e2) {
+  function hasPluginMark(node) {
+    return Boolean(node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_ASSET_KEY)) || node.name.startsWith(GENERATED_DISCLAIMER_NAME_PREFIX) || node.name.startsWith("Disclaimer \u2014 ");
+  }
+  function isRasterBand(node) {
+    if (!("width" in node) || hasChildren(node) && node.children.length > 0) return false;
+    if (!hasImageOrVideoFill(node)) return false;
+    const layer = node;
+    return layer.width >= layer.height * RASTER_BAND_MIN_ASPECT;
+  }
+  function visibleTexts(node, skip) {
+    return collectSubtreeContent(node, skip, { root: node, media: [], texts: [] }).texts;
+  }
+  function hasOnlyLegalTexts(node, skip) {
+    const texts = visibleTexts(node, skip);
+    return texts.length > 0 && texts.every(
+      (item) => hasHeuristicDisclaimerName(item.node) || inferAssetKeyFromText(
+        typeof item.node.characters === "string" ? item.node.characters : item.node.name
+      ) !== null
+    );
+  }
+  function looksLikeWholeCreative(node, skip = null) {
+    if (node.type !== "FRAME" && node.type !== "COMPONENT" && node.type !== "INSTANCE" && node.type !== "GROUP") {
+      return false;
+    }
+    if (hasPluginMark(node) || isKnownDisclaimerNode(node)) return false;
+    if (hasHeuristicDisclaimerName(node) || hasOnlyLegalTexts(node, skip)) return false;
+    if (hasSizeInName(node.name)) return true;
+    if (!hasOwnBackground(node)) return false;
+    return visibleTexts(node, skip).length >= CREATIVE_MIN_TEXTS;
+  }
+  function isBoardLike(frame) {
+    if (!frame || !isFrameLike(frame)) return false;
+    const board = frame;
+    if (isStandardAdSize(board.width, board.height)) return false;
+    let creatives = 0;
+    for (const child of board.children) {
+      if (child.visible === false || !isFrameLike(child)) continue;
+      const area = child.width * child.height;
+      if (area <= 0) continue;
+      const content = collectSubtreeContent(child, null, { root: child, media: [], texts: [] });
+      const media = findLargestMedia(content.media, getAbsoluteBounds(child));
+      if (hasSizeInName(child.name) || isStandardAdSize(child.width, child.height) || hasOwnBackground(child) && content.texts.length >= 2 || media !== null && media.area >= area * MIN_PRIMARY_IMAGE_AREA_RATIO) {
+        creatives += 1;
+        if (creatives >= 2) return true;
       }
     }
+    return false;
   }
-  function readGlyphStyle(node) {
-    var _a;
-    if (!("fills" in node) || !Array.isArray(node.fills)) {
-      return null;
+  function isCreativeOnBoard(node, skip = null) {
+    if (!isFrameLike(node)) return false;
+    if (hasPluginMark(node) || isKnownDisclaimerNode(node) || hasHeuristicDisclaimerName(node)) {
+      return false;
     }
-    const blend = node;
-    return {
-      fills: node.fills,
-      opacity: typeof blend.opacity === "number" ? blend.opacity : 1,
-      blendMode: (_a = blend.blendMode) != null ? _a : "PASS_THROUGH"
+    return looksLikeWholeCreative(node, skip) || isStandardAdSize(node.width, node.height) && node.children.some((child) => child !== skip && child.visible !== false);
+  }
+  function isCreativePickedOnBoard(node) {
+    if (!isFrameLike(node)) return false;
+    if (hasSizeInName(node.name) && looksLikeWholeCreative(node)) return true;
+    return isBoardLike(node.parent) && isCreativeOnBoard(node);
+  }
+  function looksLikeDisclaimerLayer(node, basis) {
+    if (hasPluginMark(node)) return true;
+    if (!("width" in node)) return false;
+    if (hasHeuristicDisclaimerName(node) || isKnownDisclaimerNode(node)) return true;
+    const basisArea = basis.width * basis.height;
+    if (basisArea <= 0) return false;
+    const layer = node;
+    if (layer.width <= 0 || layer.height <= 0) return false;
+    if (node.type !== "TEXT") {
+      if (hasSizeInName(node.name) || looksLikeWholeCreative(node)) return false;
+      if (hasChildren(node) && node.children.length > 0 && isStandardAdSize(layer.width, layer.height) && !isStandardAdSize(basis.width, basis.height)) {
+        return false;
+      }
+    }
+    if (containsMedia(node) && !isRasterBand(node)) return false;
+    if (layer.width * layer.height / basisArea > MAX_PICKED_LAYER_AREA_RATIO) {
+      return false;
+    }
+    if (node.type !== "TEXT") {
+      const thin = Math.max(layer.width, layer.height) >= Math.min(layer.width, layer.height) * THIN_LAYER_ASPECT;
+      if (!thin && layer.height / basis.height > MAX_PICKED_LAYER_HEIGHT_RATIO) {
+        return false;
+      }
+      const projectedHeight = basisArea * MAX_PRESET_SHARE / layer.width;
+      const projectedLong = Math.max(layer.width, projectedHeight);
+      const projectedShort = Math.min(layer.width, projectedHeight);
+      if (projectedHeight > layer.height * MAX_PICKED_LAYER_GROWTH && projectedLong < projectedShort * THIN_LAYER_ASPECT) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function containsKnownDisclaimer(node) {
+    let found = false;
+    visitDescendants(node, (child) => {
+      if (!found && isKnownDisclaimerNode(child)) found = true;
+    });
+    return found;
+  }
+  var CREATIVE_OWN_COPY_TEXTS = 2;
+  var MIN_HOLDER_GAP = 4;
+  function isSeparatedFromSiblings(child, siblings) {
+    const bounds = getAbsoluteBounds(child);
+    const padded = {
+      x: bounds.x - MIN_HOLDER_GAP,
+      y: bounds.y - MIN_HOLDER_GAP,
+      width: bounds.width + MIN_HOLDER_GAP * 2,
+      height: bounds.height + MIN_HOLDER_GAP * 2
     };
+    return siblings.every(
+      (other) => other === child || other.visible === false || !("width" in other) || !getIntersectionBounds(padded, getAbsoluteBounds(other))
+    );
   }
-  function findDominantGlyphStyle(source) {
-    const counts = /* @__PURE__ */ new Map();
-    visitDescendants(source, (node) => {
-      if (node.type !== "VECTOR") return;
-      const style = readGlyphStyle(node);
-      if (!style) return;
-      const key = JSON.stringify(style);
-      const entry = counts.get(key);
-      if (entry) {
-        entry.count += 1;
-      } else {
-        counts.set(key, { style, count: 1 });
+  function countBannerLikeChildren(frame) {
+    if (isStandardAdSize(frame.width, frame.height)) return 0;
+    const frameArea = frame.width * frame.height;
+    if (frameArea <= 0) return 0;
+    const counted = [];
+    const ownCopy = frame.children.filter(
+      (child) => child.visible !== false && child.type === "TEXT" && !hasSizeInName(child.name)
+    ).length;
+    const isOneCreative = ownCopy >= CREATIVE_OWN_COPY_TEXTS;
+    for (const child of frame.children) {
+      if (child.visible === false) continue;
+      if (child.type !== "FRAME" && child.type !== "GROUP" && child.type !== "COMPONENT" && child.type !== "INSTANCE") {
+        continue;
       }
-    });
-    let best = null;
-    for (const entry of counts.values()) {
-      if (!best || entry.count > best.count) {
-        best = entry;
+      const area = child.width * child.height;
+      if (area <= 0 || area >= frameArea * FULL_COVER_SHARE) continue;
+      const bounds = getAbsoluteBounds(child);
+      if (counted.some((other) => getIntersectionBounds(other, bounds))) continue;
+      if (!containsKnownDisclaimer(child)) {
+        const content = collectSubtreeContent(child, null, {
+          root: child,
+          media: [],
+          texts: []
+        });
+        const media = findLargestMedia(content.media, bounds);
+        const hasMedia = media !== null && media.area >= area * MIN_SEPARATE_UNIT_MEDIA_SHARE;
+        const standard = isStandardAdSize(child.width, child.height);
+        const named = hasSizeInName(child.name);
+        const namedCreative = named && (content.texts.length > 0 || standard);
+        const unnamedCreative = !isOneCreative && !named && standard && (hasMedia && content.texts.length >= 2 || hasOwnBackground(child) && content.texts.length >= CREATIVE_MIN_TEXTS) && isSeparatedFromSiblings(child, frame.children);
+        if (!namedCreative && !unnamedCreative) continue;
       }
+      counted.push(bounds);
     }
-    return best ? best.style : null;
+    return counted.length;
   }
-  function copyDisclaimerAppearance(source, target) {
-    if (source === target) return;
-    const sourceProps = source;
-    const targetProps = target;
-    if ("fills" in source && "fills" in target && Array.isArray(source.fills)) {
-      assignFills(target, source.fills);
+  function resolveAddMissingAreaFrame(host) {
+    var _a;
+    if (isImageLedBannerFrame(host, buildBannerDisclaimerIndex(host)) || isCreativePickedOnBoard(host)) {
+      return host;
     }
-    for (const key of ROOT_APPEARANCE_KEYS) {
-      if (!(key in source) || !(key in target)) continue;
-      const value = sourceProps[key];
-      if (value === void 0 || typeof value === "symbol") continue;
-      try {
-        targetProps[key] = value;
-      } catch (e) {
-      }
-    }
-    const glyphStyle = findDominantGlyphStyle(source);
-    if (!glyphStyle) return;
-    visitDescendants(target, (node) => {
-      if (node.type !== "VECTOR") return;
-      const glyph = node;
-      if ("fills" in node) assignFills(node, glyphStyle.fills);
-      try {
-        glyph.opacity = glyphStyle.opacity;
-      } catch (e) {
-      }
-      try {
-        glyph.blendMode = glyphStyle.blendMode;
-      } catch (e) {
-      }
+    return (_a = findBannerFrame(host)) != null ? _a : host;
+  }
+  function predictAddMissingAreaFrame(host) {
+    var _a, _b;
+    const hostContent = collectSubtreeContent(host, null, {
+      root: host,
+      media: [],
+      texts: []
     });
+    const walk = walkAdUnitAncestors(host, (_a = findBannerFrame(host)) != null ? _a : host, {
+      media: hostContent.media,
+      texts: hostContent.texts
+    });
+    return (_b = walk.adUnit) != null ? _b : resolveAddMissingAreaFrame(host);
+  }
+  function inferDisclaimerAssetKey(node) {
+    const fromName = inferAssetKeyFromText(node.name);
+    if (fromName) return fromName;
+    const parts = [];
+    const read = (layer) => {
+      if (layer.type === "TEXT") {
+        const characters = layer.characters;
+        parts.push(typeof characters === "string" ? characters : layer.name);
+      }
+    };
+    read(node);
+    visitDescendants(node, (child) => {
+      if (child.visible !== false) read(child);
+    });
+    return inferAssetKeyFromText(parts.join(" "));
   }
 
   // src/figma/layout.ts
@@ -1457,10 +1803,10 @@
   function setLayoutSizingFixed(node, direction) {
     if ("layoutSizingVertical" in node && "layoutSizingHorizontal" in node) {
       const lNode = node;
-      if ((direction === "height" || direction === "proportional") && lNode.layoutSizingVertical === "HUG") {
+      if ((direction === "height" || direction === "proportional") && lNode.layoutSizingVertical !== "FIXED") {
         lNode.layoutSizingVertical = "FIXED";
       }
-      if ((direction === "width" || direction === "proportional") && lNode.layoutSizingHorizontal === "HUG") {
+      if ((direction === "width" || direction === "proportional") && lNode.layoutSizingHorizontal !== "FIXED") {
         lNode.layoutSizingHorizontal = "FIXED";
       }
     }
@@ -1496,9 +1842,9 @@
     }
   }
   function shouldPreserveManualPosition(parent, child) {
-    const parentHasAutoLayout = (parent.type === "FRAME" || parent.type === "COMPONENT" || parent.type === "INSTANCE") && parent.layoutMode !== "NONE";
+    const parentHasAutoLayout2 = (parent.type === "FRAME" || parent.type === "COMPONENT" || parent.type === "INSTANCE") && parent.layoutMode !== "NONE";
     const childIsAutoLayoutChild = "layoutPositioning" in child && child.layoutPositioning === "AUTO";
-    return !parentHasAutoLayout || !childIsAutoLayoutChild;
+    return !parentHasAutoLayout2 || !childIsAutoLayoutChild;
   }
 
   // src/figma/disclaimerMutation.ts
@@ -1532,6 +1878,7 @@
       throw new Error(getCopy("plugin.errors.disclaimerNotResizable"));
     }
     markDisclaimerNode(node, assetGroupKey, presetKey);
+    node.setSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_GENERATED_KEY, "1");
     setLayoutSizingFixed(node, "proportional");
     prepareSvgNodeForDeformation(node);
     return node;
@@ -1776,65 +2123,41 @@
     }
   }
 
-  // src/features/createAllVariants.ts
-  var DUPLICATE_VARIANT_GAP = 32;
-  function cloneBannerFrame(bannerFrame) {
-    return bannerFrame.clone();
+  // src/features/fitToTarget.ts
+  var MAX_FIT_PASSES = 8;
+  var TARGET_TOLERANCE_PERCENT = 0.05;
+  function isOnTarget(actualPercent, targetPercent) {
+    return Math.abs(actualPercent - targetPercent) <= TARGET_TOLERANCE_PERCENT;
   }
-  function createAllDisclaimerVariants(params) {
-    const { bannerFrame, addTarget } = params;
-    const parent = bannerFrame.parent;
-    if (!canInsertChildren(parent)) {
-      throw new Error(getCopy("plugin.errors.bannerNotDuplicatable"));
+  function parentHasAutoLayout(node) {
+    const parent = node.parent;
+    return Boolean(
+      parent && (parent.type === "FRAME" || parent.type === "COMPONENT" || parent.type === "INSTANCE") && parent.layoutMode !== "NONE"
+    );
+  }
+  function keepsBottomEdge(node) {
+    const pinnedToBottom = "constraints" in node && node.constraints.vertical === "MAX";
+    const outOfFlow = !parentHasAutoLayout(node) || "layoutPositioning" in node && node.layoutPositioning === "ABSOLUTE";
+    return pinnedToBottom && outOfFlow;
+  }
+  function fitToTargetShare(params) {
+    const { node, bannerFrame, targetPercent, resize } = params;
+    const share = () => calcActualPercent(node.width * node.height, bannerFrame.width, bannerFrame.height);
+    for (let pass = 0; pass < MAX_FIT_PASSES; pass += 1) {
+      if (share() === targetPercent) break;
+      setLayoutSizingFixed(node, "height");
+      const { newWidth, newHeight } = calcHeightForTargetArea(
+        node.width,
+        bannerFrame.width,
+        bannerFrame.height,
+        targetPercent
+      );
+      const keepBottom = keepsBottomEdge(node);
+      const bottom = node.y + node.height;
+      resize(node, newWidth, newHeight);
+      if (keepBottom) node.y = bottom - node.height;
     }
-    const entries = getPrimaryPresetEntriesByAsset();
-    if (entries.length === 0) {
-      throw new Error(getCopy("plugin.errors.noVariantsToCreate"));
-    }
-    const createdNodes = [];
-    try {
-      entries.forEach((entry, index) => {
-        const duplicate = cloneBannerFrame(bannerFrame);
-        createdNodes.push(duplicate);
-        if (duplicate.parent !== parent) {
-          parent.appendChild(duplicate);
-        }
-        duplicate.name = `${bannerFrame.name} \u2014 ${entry.asset.label}`;
-        setAbsolutePositioningIfParentHasAutoLayout(duplicate, parent);
-        duplicate.x = bannerFrame.x + (bannerFrame.width + DUPLICATE_VARIANT_GAP) * (index + 1);
-        duplicate.y = bannerFrame.y;
-        removeKnownDisclaimers(duplicate);
-        const targetPercent = entry.preset.percent;
-        if (targetPercent === null) {
-          throw new Error(
-            formatCopy("plugin.errors.presetPercentMissing", {
-              presetLabel: entry.preset.label
-            })
-          );
-        }
-        if (addTarget === "image") {
-          addDisclaimerToImage({
-            bannerFrame: duplicate,
-            assetGroupKey: entry.asset.key,
-            presetKey: entry.presetKey,
-            targetPercent
-          });
-        } else {
-          addDisclaimerToBody({
-            bannerFrame: duplicate,
-            assetGroupKey: entry.asset.key,
-            presetKey: entry.presetKey,
-            targetPercent
-          });
-        }
-      });
-    } catch (err) {
-      for (const node of createdNodes) {
-        node.remove();
-      }
-      throw err;
-    }
-    return { nodes: createdNodes, count: createdNodes.length };
+    return share();
   }
 
   // src/figma/instanceDisclaimer.ts
@@ -2000,8 +2323,7 @@
   }
 
   // src/features/resizeExisting.ts
-  var MAX_AUTO_LAYOUT_CORRECTIONS = 8;
-  function resizeNode(node, newWidth, newHeight) {
+  function resizeDisclaimerLayer(node, newWidth, newHeight) {
     if (node.type === "TEXT") {
       if (typeof node.resizeWithoutConstraints !== "function") {
         throw new Error(getCopy("plugin.errors.textDisclaimerChangeFailed"));
@@ -2009,7 +2331,20 @@
       node.resizeWithoutConstraints(newWidth, newHeight);
       return;
     }
-    resizeSvgNodeToFrame(node, newWidth, newHeight);
+    if (isPluginGeneratedDisclaimer(node) || isFlatArtwork(node)) {
+      resizeSvgNodeToFrame(node, newWidth, newHeight);
+      return;
+    }
+    if (typeof node.resize !== "function") {
+      throw new Error(getCopy("plugin.errors.disclaimerChangeFailed"));
+    }
+    node.resize(newWidth, newHeight);
+  }
+  function presetLabelForAsset(assetGroupKey) {
+    const preset = Object.values(DISCLAIMER_PRESETS).find(
+      (candidate) => candidate.assetKey === assetGroupKey
+    );
+    return preset ? preset.label : assetGroupKey;
   }
   function resizeExistingDisclaimer(params) {
     const { node, bannerFrame, targetPercent, assetGroupKey, presetKey } = params;
@@ -2025,16 +2360,26 @@
     if (node.locked) {
       throw new Error(getCopy("plugin.errors.layerLocked"));
     }
-    if (node.type !== "TEXT" && hasComponentPropertyBindings(node)) {
-      const storedAssetKey = node.getSharedPluginData(
-        PLUGIN_DATA_NAMESPACE,
-        PLUGIN_DATA_ASSET_KEY
-      );
-      if (ASSET_GROUP_KEYS.includes(storedAssetKey) && storedAssetKey !== assetGroupKey) {
-        throw new Error(getCopy("plugin.errors.boundDisclaimerTypeChange"));
+    const shouldRefreshGeneratedSvg = node.type !== "TEXT" && isPluginGeneratedDisclaimer(node);
+    if (!shouldRefreshGeneratedSvg) {
+      if (node.type !== "TEXT" && hasComponentPropertyBindings(node)) {
+        const storedAssetKey = node.getSharedPluginData(
+          PLUGIN_DATA_NAMESPACE,
+          PLUGIN_DATA_ASSET_KEY
+        );
+        if (ASSET_GROUP_KEYS.includes(storedAssetKey) && storedAssetKey !== assetGroupKey) {
+          throw new Error(getCopy("plugin.errors.boundDisclaimerTypeChange"));
+        }
+      }
+      const impliedAssetKey = inferDisclaimerAssetKey(node);
+      if (impliedAssetKey && impliedAssetKey !== assetGroupKey) {
+        throw new Error(
+          formatCopy("plugin.errors.disclaimerTextTypeMismatch", {
+            presetLabel: presetLabelForAsset(impliedAssetKey)
+          })
+        );
       }
     }
-    const shouldRefreshGeneratedSvg = node.type !== "TEXT" && isPluginGeneratedDisclaimer(node, assetGroupKey);
     if (node.type === "TEXT") {
       const textNode = node;
       if (textNode.textAutoResize !== "NONE") {
@@ -2057,26 +2402,15 @@
       newHeight
     }) : node;
     if (!shouldRefreshGeneratedSvg) {
-      resizeNode(node, newWidth, newHeight);
+      resizeDisclaimerLayer(node, newWidth, newHeight);
       markDisclaimerNode(node, assetGroupKey, presetKey);
     }
-    for (let attempt = 0; attempt < MAX_AUTO_LAYOUT_CORRECTIONS; attempt += 1) {
-      const actualPercent = calcActualPercent(
-        resizedNode.width * resizedNode.height,
-        bannerFrame.width,
-        bannerFrame.height
-      );
-      if (actualPercent === targetPercent) {
-        break;
-      }
-      const corrected = calcHeightForTargetArea(
-        resizedNode.width,
-        bannerFrame.width,
-        bannerFrame.height,
-        targetPercent
-      );
-      resizeNode(resizedNode, corrected.newWidth, corrected.newHeight);
-    }
+    fitToTargetShare({
+      node: resizedNode,
+      bannerFrame,
+      targetPercent,
+      resize: resizeDisclaimerLayer
+    });
     return {
       node: resizedNode,
       actualPercent: calcActualPercent(
@@ -2085,6 +2419,73 @@
         bannerFrame.height
       )
     };
+  }
+
+  // src/features/createAllVariants.ts
+  var DUPLICATE_VARIANT_GAP = 32;
+  function cloneBannerFrame(bannerFrame) {
+    return bannerFrame.clone();
+  }
+  function createAllDisclaimerVariants(params) {
+    const { bannerFrame, addTarget } = params;
+    const parent = bannerFrame.parent;
+    if (!canInsertChildren(parent)) {
+      throw new Error(getCopy("plugin.errors.bannerNotDuplicatable"));
+    }
+    const entries = getPrimaryPresetEntriesByAsset();
+    if (entries.length === 0) {
+      throw new Error(getCopy("plugin.errors.noVariantsToCreate"));
+    }
+    const createdNodes = [];
+    let offTargetCount = 0;
+    try {
+      entries.forEach((entry, index) => {
+        const duplicate = cloneBannerFrame(bannerFrame);
+        createdNodes.push(duplicate);
+        if (duplicate.parent !== parent) {
+          parent.appendChild(duplicate);
+        }
+        duplicate.name = `${bannerFrame.name} \u2014 ${entry.asset.label}`;
+        setAbsolutePositioningIfParentHasAutoLayout(duplicate, parent);
+        duplicate.x = bannerFrame.x + (bannerFrame.width + DUPLICATE_VARIANT_GAP) * (index + 1);
+        duplicate.y = bannerFrame.y;
+        removeKnownDisclaimers(duplicate);
+        const targetPercent = entry.preset.percent;
+        if (targetPercent === null) {
+          throw new Error(
+            formatCopy("plugin.errors.presetPercentMissing", {
+              presetLabel: entry.preset.label
+            })
+          );
+        }
+        const added = addTarget === "image" ? addDisclaimerToImage({
+          bannerFrame: duplicate,
+          assetGroupKey: entry.asset.key,
+          presetKey: entry.presetKey,
+          targetPercent
+        }) : addDisclaimerToBody({
+          bannerFrame: duplicate,
+          assetGroupKey: entry.asset.key,
+          presetKey: entry.presetKey,
+          targetPercent
+        });
+        const actualPercent = fitToTargetShare({
+          node: added.node,
+          bannerFrame: resolveDisclaimerAreaBannerFrame(added.node, duplicate),
+          targetPercent,
+          resize: resizeDisclaimerLayer
+        });
+        if (!isOnTarget(actualPercent, targetPercent)) {
+          offTargetCount += 1;
+        }
+      });
+    } catch (err) {
+      for (const node of createdNodes) {
+        node.remove();
+      }
+      throw err;
+    }
+    return { nodes: createdNodes, count: createdNodes.length, offTargetCount };
   }
 
   // src/state/selectionState.ts
@@ -2126,6 +2527,7 @@
       }
       return buildInstanceOverrideState();
     }
+    const basis = predictAddMissingAreaFrame(bannerFrame);
     return {
       type: "ready",
       info: {
@@ -2133,19 +2535,28 @@
         disclaimerName: null,
         disclaimerWidth: null,
         disclaimerHeight: null,
-        bannerName: bannerFrame.name,
-        bannerWidth: round2(bannerFrame.width),
-        bannerHeight: round2(bannerFrame.height),
+        bannerName: basis.name,
+        bannerWidth: round2(basis.width),
+        bannerHeight: round2(basis.height),
         currentPercent: null,
         detectedPresetKey: null,
         isText: false,
         hasAutoLayout: nodeHasAutoLayout(bannerFrame),
-        replacesInstanceDisclaimer: false
+        replacesInstanceDisclaimer: false,
+        detectionSource: null
       },
       presets: DISCLAIMER_PRESETS
     };
   }
   function buildBannerWithoutResolvedDisclaimerState(bannerFrame, index) {
+    if (countBannerLikeChildren(bannerFrame) >= 2) {
+      return {
+        type: "invalid",
+        error: getCopy("plugin.errors.selectOneBanner"),
+        feedbackTone: "info",
+        presets: DISCLAIMER_PRESETS
+      };
+    }
     if (hasOnlyHiddenPluginDisclaimers(index)) {
       return {
         type: "invalid",
@@ -2155,6 +2566,12 @@
       };
     }
     return bannerHasDisclaimerCandidates(bannerFrame, index) ? buildDetectionInfoState() : buildAddMissingState(bannerFrame);
+  }
+  function detectionSourceOf(node) {
+    if (node.getSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_ASSET_KEY) || node.name.startsWith("\u0414\u0438\u0441\u043A\u043B\u0435\u0439\u043C\u0435\u0440 \u2014 ") || node.name.startsWith("Disclaimer \u2014 ")) {
+      return "plugin";
+    }
+    return hasHeuristicDisclaimerName(node) || isKnownDisclaimerNode(node) ? "name" : "manual";
   }
   function buildResizeState(disclaimerNode, bannerFrame) {
     let replacesInstanceDisclaimer = false;
@@ -2196,7 +2613,8 @@
         detectedPresetKey,
         isText: disclaimerNode.type === "TEXT",
         hasAutoLayout: nodeHasAutoLayout(disclaimerNode),
-        replacesInstanceDisclaimer
+        replacesInstanceDisclaimer,
+        detectionSource: detectionSourceOf(disclaimerNode)
       },
       presets: DISCLAIMER_PRESETS
     };
@@ -2329,6 +2747,20 @@
       )) {
         return buildBannerWithoutResolvedDisclaimerState(sceneNode, selectionIndex);
       }
+      if (isCreativePickedOnBoard(sceneNode)) {
+        const inner = findDetectedDisclaimer(sceneNode, selectionIndex);
+        if (inner) {
+          return buildResizeState(
+            inner,
+            resolveDisclaimerAreaBannerFrame(
+              inner,
+              containingBannerFrame || sceneNode,
+              selectionIndex
+            )
+          );
+        }
+        return buildBannerWithoutResolvedDisclaimerState(sceneNode, selectionIndex);
+      }
     }
     const fallbackBannerFrame = containingBannerFrame || findBannerFrame(sceneNode);
     const fallbackIndex = fallbackBannerFrame ? buildBannerDisclaimerIndex(fallbackBannerFrame) : null;
@@ -2371,7 +2803,35 @@
         presets: DISCLAIMER_PRESETS
       };
     }
+    if (!looksLikeDisclaimerLayer(sceneNode, bannerFrame)) {
+      return {
+        type: "invalid",
+        error: getCopy("plugin.errors.notADisclaimer"),
+        presets: DISCLAIMER_PRESETS
+      };
+    }
     return buildResizeState(sceneNode, bannerFrame);
+  }
+
+  // src/figma/textFonts.ts
+  function loadFontsForTextEdit(node) {
+    if (node.type !== "TEXT") return null;
+    const text = node;
+    if (text.hasMissingFont) {
+      throw new Error(getCopy("plugin.errors.textDisclaimerMissingFont"));
+    }
+    if (typeof figma.loadFontAsync !== "function") return null;
+    const fonts = [];
+    const length = typeof text.characters === "string" ? text.characters.length : 0;
+    if (length > 0 && typeof text.getRangeAllFontNames === "function") {
+      fonts.push(...text.getRangeAllFontNames(0, length));
+    } else if (text.fontName && typeof text.fontName === "object") {
+      fonts.push(text.fontName);
+    }
+    if (fonts.length === 0) return null;
+    return Promise.all(fonts.map((font) => figma.loadFontAsync(font))).then(
+      () => void 0
+    );
   }
 
   // src/ui/messageValidation.ts
@@ -2420,14 +2880,6 @@
   }
 
   // src/plugin.ts
-  function resolveAreaBannerFrame(hostFrame) {
-    var _a;
-    const index = buildBannerDisclaimerIndex(hostFrame);
-    if (isImageLedBannerFrame(hostFrame, index)) {
-      return hostFrame;
-    }
-    return (_a = findBannerFrame(hostFrame)) != null ? _a : hostFrame;
-  }
   function sendState() {
     let state;
     try {
@@ -2445,8 +2897,8 @@
   function postError(message) {
     figma.ui.postMessage({ type: "error", message });
   }
-  function postSuccess(message) {
-    figma.ui.postMessage({ type: "success", message });
+  function postSuccess(message, nodeId) {
+    figma.ui.postMessage({ type: "success", message, nodeId });
   }
   function toUserErrorMessage(err) {
     const rawMessage = String(err instanceof Error ? err.message : err);
@@ -2465,10 +2917,16 @@
   function selectAndReport(node, message) {
     figma.currentPage.selection = [node];
     figma.notify(message, { timeout: 4e3 });
-    postSuccess(message);
+    postSuccess(message, node.id);
     sendState();
   }
-  function handleApplyResize(msg) {
+  function selectAndWarn(node, message) {
+    figma.currentPage.selection = [node];
+    figma.notify(message, { timeout: 6e3, error: true });
+    figma.ui.postMessage({ type: "warning", message, nodeId: node.id });
+    sendState();
+  }
+  function handleApplyResize(msg, fontsReadyFor = null) {
     var _a;
     const state = buildState(figma.currentPage.selection);
     if (state.type !== "ready" || !state.info) {
@@ -2514,13 +2972,22 @@
         bannerFrame: selectedNode,
         addTarget: msg.addTarget
       });
-      const resultMessage2 = formatCopy("plugin.messages.variantsCreated", {
+      const variantVars = {
         count: formatRuNumber(created.count),
-        variantWord: pluralizeVariantWord(created.count)
-      });
+        variantWord: pluralizeVariantWord(created.count),
+        offTarget: formatRuNumber(created.offTargetCount)
+      };
+      if (created.offTargetCount > 0) {
+        selectAndWarn(
+          selectedNode,
+          formatCopy("plugin.messages.variantsOffTarget", variantVars)
+        );
+        return;
+      }
+      const resultMessage = formatCopy("plugin.messages.variantsCreated", variantVars);
       figma.currentPage.selection = [selectedNode];
-      figma.notify(resultMessage2, { timeout: 4e3 });
-      postSuccess(resultMessage2);
+      figma.notify(resultMessage, { timeout: 4e3 });
+      postSuccess(resultMessage);
       sendState();
       return;
     }
@@ -2543,9 +3010,13 @@
         return;
       }
       const hostFrame = selectedNode;
-      const areaBannerFrame = resolveAreaBannerFrame(hostFrame);
+      const areaBannerFrame = predictAddMissingAreaFrame(hostFrame);
       const existingDisclaimer = findMatchingDisclaimer(hostFrame, assetGroupKey);
       if (existingDisclaimer) {
+        const loadingFonts = existingDisclaimer === fontsReadyFor ? null : loadFontsForTextEdit(existingDisclaimer);
+        if (loadingFonts) {
+          return loadingFonts.then(() => handleApplyResize(msg, existingDisclaimer));
+        }
         if (msg.addTarget === "image") {
           result = placeDisclaimerOverImage({
             bannerFrame: areaBannerFrame,
@@ -2594,21 +3065,30 @@
           presetKey: msg.presetKey
         });
       }
+      result = {
+        node: result.node,
+        actualPercent: fitToTargetShare({
+          node: result.node,
+          bannerFrame: resolvedBannerFrame,
+          targetPercent,
+          resize: resizeDisclaimerLayer
+        })
+      };
     } else {
-      let resizeNode2 = null;
+      let resizeNode = null;
       let bannerFrame = findBannerFrame(selectedNode);
       let bannerIndex = null;
       if (isFrameLike(selectedNode)) {
         const selectionIndex = buildBannerDisclaimerIndex(selectedNode);
-        resizeNode2 = findDetectedDisclaimerForBannerSelection(
+        resizeNode = findDetectedDisclaimerForBannerSelection(
           selectedNode,
           bannerFrame,
           selectionIndex
         );
-        if (resizeNode2) {
+        if (resizeNode) {
           const fallbackBannerFrame = bannerFrame || selectedNode;
           bannerFrame = resolveDisclaimerAreaBannerFrame(
-            resizeNode2,
+            resizeNode,
             fallbackBannerFrame,
             selectionIndex
           );
@@ -2617,32 +3097,32 @@
           return;
         }
       }
-      if (!resizeNode2 && bannerFrame) {
+      if (!resizeNode && bannerFrame) {
         bannerIndex = buildBannerDisclaimerIndex(bannerFrame);
-        resizeNode2 = findContainingDisclaimerForSelection(
+        resizeNode = findContainingDisclaimerForSelection(
           selectedNode,
           bannerFrame,
           bannerIndex
         );
-        if (resizeNode2) {
+        if (resizeNode) {
           bannerFrame = resolveDisclaimerAreaBannerFrame(
-            resizeNode2,
+            resizeNode,
             bannerFrame,
             bannerIndex
           );
         }
       }
-      if (!resizeNode2 && isResizable(selectedNode)) {
-        resizeNode2 = selectedNode;
+      if (!resizeNode && isResizable(selectedNode)) {
+        resizeNode = selectedNode;
         if (bannerFrame) {
           bannerFrame = resolveDisclaimerAreaBannerFrame(
-            resizeNode2,
+            resizeNode,
             bannerFrame,
             bannerIndex || buildBannerDisclaimerIndex(bannerFrame)
           );
         }
       }
-      if (!resizeNode2) {
+      if (!resizeNode) {
         postError(
           isFrameLike(selectedNode) ? BANNER_DISCLAIMER_DETECTION_ERROR : getCopy("plugin.errors.layerNotResizableShort")
         );
@@ -2652,21 +3132,37 @@
         postError(getCopy("plugin.errors.selectDisclaimerInBanner"));
         return;
       }
+      const textNode = resizeNode;
+      const loadingFonts = textNode === fontsReadyFor ? null : loadFontsForTextEdit(textNode);
+      if (loadingFonts) {
+        return loadingFonts.then(() => handleApplyResize(msg, textNode));
+      }
       result = resizeExistingDisclaimer({
-        node: resizeNode2,
+        node: resizeNode,
         bannerFrame,
         targetPercent,
         assetGroupKey,
         presetKey: msg.presetKey
       });
     }
-    const resultMessage = formatCopy("plugin.messages.resizeResult", {
+    const resultVars = {
       action: actionLabel,
       width: formatRuNumber(result.node.width),
       height: formatRuNumber(result.node.height),
-      percent: formatRuPercent(result.actualPercent)
-    });
-    selectAndReport(result.node, resultMessage);
+      percent: formatRuPercent(result.actualPercent),
+      target: formatRuPercent(targetPercent)
+    };
+    if (!isOnTarget(result.actualPercent, targetPercent)) {
+      selectAndWarn(
+        result.node,
+        formatCopy("plugin.messages.resizeOffTarget", resultVars)
+      );
+      return;
+    }
+    selectAndReport(
+      result.node,
+      formatCopy("plugin.messages.resizeResult", resultVars)
+    );
   }
   figma.skipInvisibleInstanceChildren = true;
   figma.showUI(__html__, { width: 384, height: 776 });
@@ -2703,7 +3199,10 @@
         return;
       }
       if (msg.type === "apply-resize") {
-        handleApplyResize(msg);
+        const pending = handleApplyResize(msg);
+        if (pending) {
+          return pending.catch((err) => postError(toUserErrorMessage(err)));
+        }
       }
     } catch (err) {
       postError(toUserErrorMessage(err));

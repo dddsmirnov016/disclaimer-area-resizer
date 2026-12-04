@@ -10,6 +10,9 @@ export const COPY = {
     "labels": {
       "preset": "Дисклеймер",
       "presetAria": "Тип дисклеймера",
+      "layerCaption": "Слой: {name}",
+      "newLayerCaption": "Будет добавлен новый слой",
+      "basisCaption": "от «{name}» · {width}×{height}",
       "addToImage": "Поверх изображения",
       "createAll": "Все типы дисклеймеров",
       "disclaimerSize": "Размер дисклеймера",
@@ -26,7 +29,9 @@ export const COPY = {
       "selectLayer": "Выделите слой с дисклеймером."
     },
     "hints": {
-      "instanceDisclaimer": "Дисклеймер встроен в компонент. При применении плагин выключит его и положит поверх свой слой нужного размера."
+      "instanceDisclaimer": "Дисклеймер встроен в компонент. При применении плагин выключит его и положит поверх свой слой нужного размера.",
+      "nameDetected": "Дисклеймер найден по названию слоя. Проверьте, что выбран нужный слой и тип.",
+      "manualPick": "Слой выбран вручную. Проверьте, что это дисклеймер и тип указан верно."
     }
   },
   "presets": {
@@ -59,6 +64,9 @@ export const COPY = {
       "instanceDisclaimerReplaced": "Дисклеймер этой карточки уже заменён слоем плагина. Выделите карточку или этот слой.",
       "instanceDisclaimerReplaceFailed": "Не получилось заменить дисклеймер в компоненте. Выделите карточку и повторите.",
       "boundDisclaimerTypeChange": "Тип этого дисклеймера задаётся свойствами компонента. Включите в компоненте слой нужного типа.",
+      "notADisclaimer": "Этот слой не похож на дисклеймер. Выделите дисклеймер или баннер целиком.",
+      "selectOneBanner": "Во фрейме несколько баннеров. Выделите один баннер.",
+      "disclaimerTextTypeMismatch": "Текст этого дисклеймера относится к типу «{presetLabel}». Выберите этот тип или замените слой.",
       "applyFailed": "Не получилось применить изменения. Выделите редактируемый слой и повторите.",
       "noBodySpace": "В текстовом контейнере нет места для дисклеймера. Увеличьте контейнер или сократите текст.",
       "noImageOrVideo": "В баннере нет изображения или видео.",
@@ -68,7 +76,8 @@ export const COPY = {
       "disclaimerChangeFailed": "Не получилось изменить дисклеймер.",
       "disclaimerAssetMissing": "Не нашли изображение дисклеймера для этого типа. Переустановите плагин.",
       "disclaimerNotResizable": "У этого дисклеймера нельзя изменить размер.",
-      "textDisclaimerChangeFailed": "Не получилось изменить текстовый дисклеймер."
+      "textDisclaimerChangeFailed": "Не получилось изменить текстовый дисклеймер.",
+      "textDisclaimerMissingFont": "В текстовом дисклеймере не хватает шрифта. Установите шрифт или замените его и повторите."
     },
     "actions": {
       "applied": "Применили",
@@ -77,7 +86,9 @@ export const COPY = {
     },
     "messages": {
       "resizeResult": "{action}: {width}×{height} px — {percent} площади баннера",
-      "variantsCreated": "Создали {count} {variantWord}."
+      "resizeOffTarget": "{action}: {width}×{height} px, но это {percent} площади вместо {target}. Проверьте размеры баннера и дисклеймера.",
+      "variantsCreated": "Создали {count} {variantWord}.",
+      "variantsOffTarget": "Создали {count} {variantWord}, но в {offTarget} доля дисклеймера не совпала с нормой. Проверьте их."
     },
     "plural": {
       "variant": {

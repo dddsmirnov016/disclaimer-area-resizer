@@ -1,3 +1,4 @@
+import { inferAssetKeyFromText } from "../core/presets";
 import type { Bounds } from "../core/types";
 import {
   getAbsoluteBounds,
@@ -18,11 +19,31 @@ import {
   PLUGIN_DATA_PRESET_KEY,
 } from "./pluginData";
 
+/**
+ * Disclaimer-like names for layers other than text (frames, groups, vectors
+ * that hold a disclaimer, e.g. «Дисклеймер», «legal», «Займ — дисклеймер»).
+ */
 const HEURISTIC_DISCLAIMER_NAME_RE =
   /disclaimer|дисклеймер|legal|warning|предупрежд|противопоказан|лекарств|условия кредита|займ|банкротств/i;
 
-function hasHeuristicDisclaimerName(node: BaseNode): boolean {
-  return HEURISTIC_DISCLAIMER_NAME_RE.test(node.name);
+/**
+ * Text layers are named after their content by Figma, so ad copy such as
+ * «Займ до 30 000 ₽», «Банкротство физлиц под ключ» or «Лекарство от простуды»
+ * must not count. Only legal wording (or an explicit disclaimer marker) does.
+ */
+const HEURISTIC_DISCLAIMER_TEXT_RE =
+  /disclaimer|дисклеймер|legal|warning|предупрежд|противопоказан|посоветуйтесь|проконсультируйтесь|не (?:является )?лекарств|возможен вред здоровью|изучите (?:все )?условия|финансовые возможности/i;
+
+/**
+ * Whether the layer's name marks it as a disclaimer. Text layers need legal
+ * wording; other layers may use the broader keyword list.
+ */
+export function hasHeuristicDisclaimerName(node: BaseNode): boolean {
+  // Typographers put non-breaking spaces after short words; line breaks too.
+  const name = node.name.replace(/\s+/g, " ");
+  return node.type === "TEXT"
+    ? HEURISTIC_DISCLAIMER_TEXT_RE.test(name) || inferAssetKeyFromText(name) !== null
+    : HEURISTIC_DISCLAIMER_NAME_RE.test(name);
 }
 
 export interface BannerDisclaimerIndex {

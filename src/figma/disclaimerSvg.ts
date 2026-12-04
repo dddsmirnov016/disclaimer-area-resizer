@@ -1,6 +1,62 @@
 import { getCopy } from "../core/copy";
+import { hasImageOrVideoFill } from "./bannerIndex";
 import type { ResizableNode } from "./nodeGuards";
 import { visitDescendants } from "./traversal";
+
+/**
+ * Whether the layer is flat artwork — vectors and/or pictures without live
+ * text or instances (an outlined or raster disclaimer, possibly wrapped in a
+ * frame). Such a layer is deformed as a whole when resized.
+ */
+export function isFlatArtwork(node: SceneNode): boolean {
+  let artwork = 0;
+  let foreign = false;
+
+  visitDescendants(node, (child) => {
+    if (foreign) return;
+    if (child.type === "TEXT" || child.type === "INSTANCE") {
+      foreign = true;
+      return;
+    }
+    if (
+      child.type === "VECTOR" ||
+      child.type === "BOOLEAN_OPERATION" ||
+      hasImageOrVideoFill(child)
+    ) {
+      artwork += 1;
+    }
+  });
+
+  return !foreign && artwork > 0;
+}
+
+/**
+ * Whether the layer is pure vector artwork (outlined text such as an imported
+ * SVG): at least one vector and no live text, instances or images inside.
+ * Only such layers may be deformed by rewriting their children's constraints.
+ */
+export function isVectorArtwork(node: SceneNode): boolean {
+  if (hasImageOrVideoFill(node)) return false;
+  let vectors = 0;
+  let foreign = false;
+
+  visitDescendants(node, (child) => {
+    if (foreign) return;
+    if (
+      child.type === "TEXT" ||
+      child.type === "INSTANCE" ||
+      hasImageOrVideoFill(child)
+    ) {
+      foreign = true;
+      return;
+    }
+    if (child.type === "VECTOR" || child.type === "BOOLEAN_OPERATION") {
+      vectors += 1;
+    }
+  });
+
+  return !foreign && vectors > 0;
+}
 
 /**
  * Make a generated SVG node stretchable: clip overflow and switch every

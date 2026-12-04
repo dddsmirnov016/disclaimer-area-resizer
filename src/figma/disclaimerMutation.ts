@@ -22,6 +22,7 @@ import {
 import {
   PLUGIN_DATA_AREA_FRAME_DEPTH_KEY,
   PLUGIN_DATA_AREA_HOST_PROPERTY_KEY,
+  PLUGIN_DATA_GENERATED_KEY,
 } from "./pluginData";
 import {
   canInsertChildren,
@@ -78,6 +79,7 @@ export function createDisclaimerNode(
   }
 
   markDisclaimerNode(node, assetGroupKey, presetKey);
+  node.setSharedPluginData(PLUGIN_DATA_NAMESPACE, PLUGIN_DATA_GENERATED_KEY, "1");
   setLayoutSizingFixed(node, "proportional");
   prepareSvgNodeForDeformation(node);
 
